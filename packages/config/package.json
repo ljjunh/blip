@@ -2,7 +2,13 @@
   "name": "@blip/config",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "exports": {
-    "./tsconfig.base.json": "./tsconfig.base.json"
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./eslint.base.js": "./eslint.base.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "typescript-eslint": "^8.75.0"
   }
 }
