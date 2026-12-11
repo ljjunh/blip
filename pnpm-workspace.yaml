@@ -1,0 +1,7 @@
+# pnpm 작업 공간 설정
+# 아래 경로의 폴더 하나하나를 독립된 프로젝트로 인식
+# 뿌리에서 pnpm install 한 번으로 전체 의존성이 설치되고,
+# 앱이 packages의 코드를 npm에 올리지 않고도 가져다 쓸 수 있음
+packages:
+  - "apps/*" # 실행되는 앱 (web, admin, mobile, collector)
+  - "packages/*" # 앱들이 함께 쓰는 코드 (domain, ui, bridge 등)
