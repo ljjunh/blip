@@ -194,6 +194,12 @@ importers:
 
   packages/config: {}
 
+  packages/domain:
+    devDependencies:
+      '@blip/config':
+        specifier: workspace:*
+        version: link:../config
+
 packages:
 
   '@turbo/darwin-64@2.11.14':
