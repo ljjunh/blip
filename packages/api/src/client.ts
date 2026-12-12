@@ -8,3 +8,5 @@ import type { Database } from "./database.types";
 export function createDbClient(url: string, secretKey: string) {
   return createClient<Database>(url, secretKey);
 }
+
+export type DbClient = ReturnType<typeof createDbClient>;

@@ -1,4 +1,4 @@
-import { createDbClient } from "@blip/api";
+import { createDbClient, upsertCompanies } from "@blip/api";
 import { fetchListedCorps } from "./dart/corp-codes";
 
 function requireEnv(name: string): string {
@@ -16,7 +16,17 @@ const db = createDbClient(
 
 const corps = await fetchListedCorps(requireEnv("DART_KEY"));
 console.log(`DART 상장 회사 수: ${corps.length}`);
-console.log("첫 번째:", corps[0]);
+
+const now = new Date().toISOString();
+await upsertCompanies(
+  db,
+  corps.map((corp) => ({
+    corp_code: corp.corpCode,
+    stock_code: corp.stockCode,
+    name: corp.name,
+    updated_at: now,
+  }))
+);
 
 const { count, error } = await db
   .from("companies")
