@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@blip/api": "workspace:*",
+    "@blip/domain": "workspace:*",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.4"
   },

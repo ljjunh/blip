@@ -1,5 +1,10 @@
-import { createDbClient, upsertCompanies } from "@blip/api";
+import {
+  createDbClient,
+  upsertCompanies,
+  upsertOwnershipFilings,
+} from "@blip/api";
 import { fetchListedCorps } from "./dart/corp-codes";
+import { fetchOwnershipFilings } from "./dart/ownership-filings";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -9,14 +14,13 @@ function requireEnv(name: string): string {
   return value;
 }
 
+const dartKey = requireEnv("DART_KEY");
 const db = createDbClient(
   requireEnv("SUPABASE_URL"),
   requireEnv("SUPABASE_SECRET_KEY")
 );
 
-const corps = await fetchListedCorps(requireEnv("DART_KEY"));
-console.log(`DART 상장 회사 수: ${corps.length}`);
-
+const corps = await fetchListedCorps(dartKey);
 const now = new Date().toISOString();
 await upsertCompanies(
   db,
@@ -27,13 +31,24 @@ await upsertCompanies(
     updated_at: now,
   }))
 );
+console.log(`회사 ${corps.length}곳 저장`);
 
-const { count, error } = await db
-  .from("companies")
-  .select("*", { count: "exact", head: true });
-
-if (error) {
-  throw new Error(`companies 조회 실패: ${error.message}`);
-}
-
-console.log(`companies row 수: ${count}`);
+// 2. 지분 공시 (지금은 삼성전자 한 곳만)
+const SAMSUNG_ELECTRONICS = "00126380";
+const filings = await fetchOwnershipFilings(dartKey, SAMSUNG_ELECTRONICS);
+await upsertOwnershipFilings(
+  db,
+  filings.map((filing) => ({
+    rcept_no: filing.rceptNo,
+    corp_code: filing.corpCode,
+    reporter_name: filing.reporterName,
+    received_on: filing.receivedOn,
+    report_type: filing.reportType,
+    shares: filing.shares,
+    shares_change: filing.sharesChange,
+    ratio: filing.ratio,
+    ratio_change: filing.ratioChange,
+    reason: filing.reason,
+  }))
+);
+console.log(`삼성전자 지분 공시 ${filings.length}건 저장`);
