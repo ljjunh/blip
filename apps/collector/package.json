@@ -1,0 +1,19 @@
+{
+  "name": "@blip/collector",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx --env-file=../../.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@blip/api": "workspace:*"
+  },
+  "devDependencies": {
+    "@blip/config": "workspace:*",
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15"
+  }
+}

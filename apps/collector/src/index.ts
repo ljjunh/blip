@@ -1,0 +1,24 @@
+import { createDbClient } from "@blip/api";
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`환경 변수 ${name}이 없습니다.`);
+  }
+  return value;
+}
+
+const db = createDbClient(
+  requireEnv("SUPABASE_URL"),
+  requireEnv("SUPABASE_SECRET_KEY")
+);
+
+const { count, error } = await db
+  .from("companies")
+  .select("*", { count: "exact", head: true });
+
+if (error) {
+  throw new Error(`companies 조회 실패: ${error.message}`);
+}
+
+console.log(`companies row 수: ${count}`);

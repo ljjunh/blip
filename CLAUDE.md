@@ -9,6 +9,7 @@ pnpm 작업 공간과 Turborepo를 쓰는 모노레포다.
 
 | 위치              | 역할                                              |
 | ----------------- | ------------------------------------------------- |
+| `apps/collector`  | DART에서 데이터를 받아 DB에 넣는 Node 스크립트    |
 | `packages/config` | 공용 TypeScript, ESLint 설정                      |
 | `packages/domain` | 화면과 DB를 모르는 순수 계산과 판정 규칙          |
 | `packages/api`    | DB 접근. DB 구조에서 생성한 타입이 여기에 있다    |

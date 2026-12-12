@@ -5,3 +5,5 @@
 packages:
   - "apps/*" # 실행되는 앱 (web, admin, mobile, collector)
   - "packages/*" # 앱들이 함께 쓰는 코드 (domain, ui, bridge 등)
+allowBuilds:
+  esbuild: true
