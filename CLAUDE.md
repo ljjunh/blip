@@ -7,30 +7,49 @@
 
 pnpm 작업 공간과 Turborepo를 쓰는 모노레포다.
 
-| 위치              | 역할                                     |
-| ----------------- | ---------------------------------------- |
-| `packages/config` | 공용 TypeScript, ESLint 설정             |
-| `packages/domain` | 화면과 DB를 모르는 순수 계산과 판정 규칙 |
+| 위치              | 역할                                              |
+| ----------------- | ------------------------------------------------- |
+| `packages/config` | 공용 TypeScript, ESLint 설정                      |
+| `packages/domain` | 화면과 DB를 모르는 순수 계산과 판정 규칙          |
+| `packages/api`    | DB 접근. DB 구조에서 생성한 타입이 여기에 있다    |
+| `supabase/`       | DB 구조의 원본. migration SQL과 Supabase CLI 설정 |
 
 앱(`apps/*`)은 아직 없다. 만들 때 이 표에 추가한다.
 
 ## 수정한 뒤 반드시 실행
 
-고친 프로젝트에서 세 가지를 모두 통과시킨다.
+루트에서 세 가지를 모두 통과시킨다. 해당 스크립트가 없는 프로젝트는 Turborepo가 건너뛴다.
 
 ```bash
-pnpm --filter <프로젝트 이름> lint
-pnpm --filter <프로젝트 이름> typecheck
-pnpm --filter <프로젝트 이름> test
+pnpm lint
+pnpm typecheck
+pnpm test
 ```
 
-여러 프로젝트를 고쳤으면 뿌리에서 `pnpm lint && pnpm typecheck && pnpm test`를 실행한다.
+한 프로젝트만 빨리 확인할 때는 `pnpm --filter <프로젝트 이름> <스크립트>`를 쓴다.
+
+## DB
+
+원본은 `supabase/migrations/`의 SQL 파일이다. DB와 타입은 여기서 파생된다.
+
+- 구조를 바꿀 때는 dashboard에서 고치지 않고 migration을 추가한다. 이미 적용한 migration 파일은 고치지 않는다.
+- migration을 추가하면 타입을 다시 생성해 같은 커밋에 넣는다.
+- `packages/api/src/database.types.ts`는 생성된 파일이다. 손으로 고치지 않는다.
+- 원격 DB를 다루는 명령에는 `--remote`를 붙인다. 없으면 로컬 DB를 대상으로 한다.
+- 새 테이블에는 RLS를 켜고 `service_role`에만 권한을 준다. DB에는 서버 코드만 접근한다.
+
+```bash
+pnpm supabase migration new <이름>
+pnpm supabase db push --remote --dry-run
+pnpm supabase db push --remote
+pnpm --filter @blip/api gen:types
+```
 
 ## 지켜야 할 것
 
 - 투자를 권하는 문구를 쓰지 않는다. 사실만 전달한다. ("사세요", "유망", "추천" 금지)
 - 날짜 계산은 `packages/domain` 안에서만 한다. 공시 날짜는 한국 시간 기준이다.
 - `.env`의 값을 출력하거나 커밋하지 않는다.
-- 패키지 설치는 pnpm으로만 한다. 뿌리에 설치할 때는 `-w`를 붙인다.
+- 패키지 설치는 pnpm으로만 한다. 루트에 설치할 때는 `-w`를 붙인다.
 - 테스트 파일은 대상 파일 옆에 `이름.test.ts`로 둔다.
 - 커밋 메시지는 `종류: 한글 요약` 형식으로 쓴다. (feat, fix, chore, docs, test, refactor, ci)
