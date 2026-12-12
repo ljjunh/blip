@@ -1,4 +1,5 @@
 import { createDbClient } from "@blip/api";
+import { fetchListedCorps } from "./dart/corp-codes";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -12,6 +13,10 @@ const db = createDbClient(
   requireEnv("SUPABASE_URL"),
   requireEnv("SUPABASE_SECRET_KEY")
 );
+
+const corps = await fetchListedCorps(requireEnv("DART_KEY"));
+console.log(`DART 상장 회사 수: ${corps.length}`);
+console.log("첫 번째:", corps[0]);
 
 const { count, error } = await db
   .from("companies")
