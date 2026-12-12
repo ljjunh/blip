@@ -6,9 +6,14 @@ describe("parseDartDate", () => {
     expect(parseDartDate("20261002")).toBe("2026-10-02");
   });
 
-  it("숫자 여덟 글자로 된 문자열이 아니면 오류를 던진다", () => {
-    expect(() => parseDartDate("2026-10-02")).toThrow(); // 줄표가 섞임
-    expect(() => parseDartDate("2026100")).toThrow(); // 일곱 글자
-    expect(() => parseDartDate("")).toThrow(); // 빈 문자열
+  it("이미 연-월-일 형식이면 그대로 돌려준다", () => {
+    expect(parseDartDate("2024-12-20")).toBe("2024-12-20");
+  });
+
+  it("두 형식이 아니면 오류를 던진다", () => {
+    expect(() => parseDartDate("2026100")).toThrow();
+    expect(() => parseDartDate("2026-1002")).toThrow();
+    expect(() => parseDartDate("2026.10.02")).toThrow();
+    expect(() => parseDartDate("")).toThrow();
   });
 });
