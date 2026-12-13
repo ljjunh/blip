@@ -2,16 +2,16 @@ import { upsertCompanies } from "@blip/api";
 import type { DbClient } from "@blip/api";
 import type { Market } from "@blip/domain";
 import { fetchMarket } from "../dart/company";
-import type { ListedCorp } from "../dart/corp-codes";
+import type { Corp } from "../dart/corp-codes";
 import { forEachCorp } from "./for-each-corp";
 
 // 회사마다 상장된 시장을 받아 companies.market을 채우고 실패한 회사 수를 돌려줌
 export async function collectMarkets(
   db: DbClient,
   dartKey: string,
-  corps: ListedCorp[]
+  corps: Corp[]
 ): Promise<number> {
-  const results: { corp: ListedCorp; market: Market }[] = [];
+  const results: { corp: Corp; market: Market }[] = [];
 
   const failureCount = await forEachCorp(corps, async (corp) => {
     results.push({ corp, market: await fetchMarket(dartKey, corp.corpCode) });

@@ -1,6 +1,6 @@
 import { upsertOwnershipFilings } from "@blip/api";
 import type { DbClient } from "@blip/api";
-import type { ListedCorp } from "../dart/corp-codes";
+import type { Corp } from "../dart/corp-codes";
 import { fetchOwnershipFilings } from "../dart/ownership-filings";
 import { forEachCorp } from "./for-each-corp";
 
@@ -8,7 +8,7 @@ import { forEachCorp } from "./for-each-corp";
 export async function collectOwnership(
   db: DbClient,
   dartKey: string,
-  corps: ListedCorp[]
+  corps: Corp[]
 ): Promise<number> {
   let filingCount = 0;
 

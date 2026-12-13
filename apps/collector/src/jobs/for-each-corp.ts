@@ -1,13 +1,13 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { ListedCorp } from "../dart/corp-codes";
+import type { Corp } from "../dart/corp-codes";
 
 const REQUEST_INTERVAL = 100;
 const MAX_CONSECUTIVE_FAILURES = 10;
 
 // 회사마다 handle을 차례대로 실행. 한 회사가 실패해도 다음으로 넘어가고 실패한 회사 수를 돌려줌
 export async function forEachCorp(
-  corps: ListedCorp[],
-  handle: (corp: ListedCorp) => Promise<void>
+  corps: Corp[],
+  handle: (corp: Corp) => Promise<void>
 ): Promise<number> {
   const failures: string[] = [];
   let consecutiveFailures = 0;

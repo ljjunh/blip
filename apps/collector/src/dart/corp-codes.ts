@@ -1,8 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
 import { strFromU8, unzipSync } from "fflate";
 
-// 상장 회사 하나. DART 회사 목록에서 필요한 값만 남긴 것
-export type ListedCorp = {
+// 종목 코드가 있는 회사. 상장폐지된 회사도 포함
+export type Corp = {
   corpCode: string;
   stockCode: string;
   name: string;
@@ -15,8 +15,9 @@ type RawCrop = {
   stock_code: string;
 };
 
-// DART에 등록된 회사 약 12만 곳 중 상장 회사만 돌려줌
-export async function fetchListedCorps(dartKey: string): Promise<ListedCorp[]> {
+// DART에 등록된 회사 약 12만 곳 중 종목 코드가 있는 회사를 돌려줌
+// 상장폐지된 회사도 포함. 지금 상장된 회사는 companies.market으로 구분
+export async function fetchCorps(dartKey: string): Promise<Corp[]> {
   const response = await fetch(
     `https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=${dartKey}`
   );

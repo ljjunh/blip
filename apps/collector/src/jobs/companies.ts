@@ -1,14 +1,14 @@
 import { upsertCompanies } from "@blip/api";
 import type { DbClient } from "@blip/api";
-import { fetchListedCorps } from "../dart/corp-codes";
-import type { ListedCorp } from "../dart/corp-codes";
+import { fetchCorps } from "../dart/corp-codes";
+import type { Corp } from "../dart/corp-codes";
 
 // DART의 회사 목록을 companies에 넣고, 그 목록을 돌려줌
 export async function collectCompanies(
   db: DbClient,
   dartKey: string
-): Promise<ListedCorp[]> {
-  const corps = await fetchListedCorps(dartKey);
+): Promise<Corp[]> {
+  const corps = await fetchCorps(dartKey);
   const now = new Date().toISOString();
   await upsertCompanies(
     db,
