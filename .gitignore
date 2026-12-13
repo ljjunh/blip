@@ -11,6 +11,7 @@ node_modules
 dist
 .turbo
 .expo
+next-env.d.ts
 
 # 기타
 .DS_Store
