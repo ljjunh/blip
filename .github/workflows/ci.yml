@@ -26,4 +26,30 @@ jobs:
 
       - run: pnpm typecheck
 
+  test:
+    name: 테스트 (${{ matrix.timezone }})
+    runs-on: ubuntu-latest
+    strategy:
+      # 한쪽이 실패해도 다른 쪽을 끝까지 돌린다. 어느 timezone에서만 실패하는지 봐야 한다.
+      fail-fast: false
+      matrix:
+        timezone: [Asia/Seoul, America/New_York]
+    env:
+      TZ: ${{ matrix.timezone }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: pnpm install --frozen-lockfile
+
+      # TZ가 실제로 적용됐는지 로그에 남긴다.
+      - run: node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"
+
       - run: pnpm test
