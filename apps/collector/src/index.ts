@@ -1,5 +1,6 @@
 import { createDbClient, listListedCorpCodes } from "@blip/api";
 import { collectCompanies } from "./jobs/companies";
+import { collectDividends } from "./jobs/dividends";
 import { collectFinancials } from "./jobs/financials";
 import { collectMarkets } from "./jobs/markets";
 import { collectOwnership } from "./jobs/ownership";
@@ -12,7 +13,16 @@ function requireEnv(name: string): string {
   return value;
 }
 
-const JOBS = ["companies", "ownership", "markets", "financials"];
+// 재무와 배당은 작업 이름 뒤에 사업연도를 받는다.
+function requireYear(): number {
+  const year = Number(process.argv[3]);
+  if (!Number.isInteger(year)) {
+    throw new Error(`사업연도가 필요합니다. 예: start ${job} 2025`);
+  }
+  return year;
+}
+
+const JOBS = ["companies", "ownership", "markets", "financials", "dividends"];
 
 const job = process.argv[2];
 if (!job || !JOBS.includes(job)) {
@@ -40,11 +50,11 @@ if (job === "ownership") {
 } else if (job === "markets") {
   failureCount = await collectMarkets(db, dartKey, corps);
 } else if (job === "financials") {
-  const year = Number(process.argv[3]);
-  if (!Number.isInteger(year)) {
-    throw new Error("사업연도가 필요합니다. 예: start financials 2025");
-  }
+  const year = requireYear();
   await collectFinancials(db, dartKey, await listListedCorpCodes(db), year);
+} else if (job === "dividends") {
+  const year = requireYear();
+  await collectDividends(db, dartKey, await listListedCorpCodes(db), year);
 }
 
 if (failureCount > 0) {
