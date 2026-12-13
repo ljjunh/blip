@@ -25,3 +25,29 @@ export async function upsertCompanies(
     }
   }
 }
+
+// Supabase API가 요청 하나에 돌려주는 row 상한
+const PAGE_SIZE = 1000;
+
+// 지금 상장되어 있는 회사의 corp_code를 모두 가져옴
+export async function listListedCorpCodes(db: DbClient): Promise<string[]> {
+  const corpCodes: string[] = [];
+
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await db
+      .from("companies")
+      .select("corp_code")
+      .in("market", ["KOSPI", "KOSDAQ", "KONEX"])
+      .order("corp_code")
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) {
+      throw new Error(`companies 조회 실패: ${error.message}`);
+    }
+
+    corpCodes.push(...data.map((company) => company.corp_code));
+    if (data.length < PAGE_SIZE) {
+      return corpCodes;
+    }
+  }
+}

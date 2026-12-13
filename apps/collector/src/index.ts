@@ -1,4 +1,4 @@
-import { createDbClient } from "@blip/api";
+import { createDbClient, listListedCorpCodes } from "@blip/api";
 import { collectCompanies } from "./jobs/companies";
 import { collectOwnership } from "./jobs/ownership";
 import { collectMarkets } from "./jobs/markets";
@@ -30,7 +30,12 @@ const corps = await collectCompanies(db, dartKey);
 let failureCount = 0;
 
 if (job === "ownership") {
-  failureCount = await collectOwnership(db, dartKey, corps);
+  const listedCorpCodes = new Set(await listListedCorpCodes(db));
+  const listedCorps = corps.filter((corp) =>
+    listedCorpCodes.has(corp.corpCode)
+  );
+  console.log(`상장된 회사 ${listedCorps.length}곳`);
+  failureCount = await collectOwnership(db, dartKey, listedCorps);
 } else if (job === "markets") {
   failureCount = await collectMarkets(db, dartKey, corps);
 }
