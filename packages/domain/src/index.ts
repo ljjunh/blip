@@ -12,3 +12,4 @@ export type {
   RawOwnershipFiling,
   ReportType,
 } from "./ownership-filing";
+export { latestReportYear } from "./report-year";
