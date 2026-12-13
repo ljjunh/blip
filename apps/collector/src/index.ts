@@ -1,6 +1,7 @@
 import { createDbClient } from "@blip/api";
 import { collectCompanies } from "./jobs/companies";
 import { collectOwnership } from "./jobs/ownership";
+import { collectMarkets } from "./jobs/markets";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -10,7 +11,7 @@ function requireEnv(name: string): string {
   return value;
 }
 
-const JOBS = ["companies", "ownership"];
+const JOBS = ["companies", "ownership", "markets"];
 
 const job = process.argv[2];
 if (!job || !JOBS.includes(job)) {
@@ -27,8 +28,11 @@ const db = createDbClient(
 const corps = await collectCompanies(db, dartKey);
 
 let failureCount = 0;
+
 if (job === "ownership") {
   failureCount = await collectOwnership(db, dartKey, corps);
+} else if (job === "markets") {
+  failureCount = await collectMarkets(db, dartKey, corps);
 }
 
 if (failureCount > 0) {
