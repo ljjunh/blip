@@ -51,3 +51,17 @@ export async function listListedCorpCodes(db: DbClient): Promise<string[]> {
     }
   }
 }
+
+// 종목 코드로 회사 한 곳을 찾음 없으면 null
+export async function getCompanyByStockCode(db: DbClient, stockCode: string) {
+  const { data, error } = await db
+    .from("companies")
+    .select("corp_code, stock_code, name, market")
+    .eq("stock_code", stockCode)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`companies 조회 실패: ${error.message}`);
+  }
+  return data;
+}

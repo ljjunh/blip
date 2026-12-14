@@ -1,6 +1,10 @@
 export { createDbClient } from "./client";
 export type { DbClient } from "./client";
-export { listListedCorpCodes, upsertCompanies } from "./companies";
+export {
+  getCompanyByStockCode,
+  listListedCorpCodes,
+  upsertCompanies,
+} from "./companies";
 export { upsertDividends } from "./dividends";
 export { upsertFinancials } from "./financials";
 export { upsertOwnershipFilings } from "./ownership-filings";

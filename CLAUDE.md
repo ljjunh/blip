@@ -50,6 +50,8 @@ pnpm test
 - `ui/index.ts`, `model/index.ts` 같은 segment의 `index.ts`를 만들지 않는다. 순환 의존의 원인이 된다.
 - `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
 - 넣을 코드가 생길 때 layer 폴더를 만든다.
+- `shared`에는 slice가 없다. 파일을 직접 import한다. (`@/shared/api/db`)
+- DB를 읽는 파일의 첫 줄에 `import "server-only"를 적는다. Client Component가 import하면 build가 실패한다.
 
 ## web 스타일
 
