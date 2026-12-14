@@ -30,6 +30,25 @@ pnpm test
 
 한 프로젝트만 빨리 확인할 때는 `pnpm --filter <프로젝트 이름> <스크립트>`를 쓴다.
 
+## web 구조
+
+`apps/web/app`은 Next.js의 routing 폴더다. 주소를 정하고 `src`의 화면을 연결하는 일만 한다.
+코드는 `apps/web/src`에 Feature-Sliced Design으로 둔다.
+
+| layer      | 담는 것                                           |
+| ---------- | ------------------------------------------------- |
+| `_app`     | 앱 전체에 한 번만 있는 것 (전역 스타일, Provider) |
+| `_pages`   | 화면 하나                                         |
+| `features` | 사용자가 하는 행동. DB에 쓰는 일은 여기           |
+| `entities` | 서비스가 다루는 대상. DB에서 읽는 일은 여기       |
+| `shared`   | 서비스 내용과 무관한 것                           |
+
+- import는 위에서 아래로만 한다. `_app -> _pages -> features -> entities -> shared`
+- 같은 layer의 다른 slice를 import하지 않는다.
+- slice 밖에서는 그 slice의 `index.ts`에서 export한 것만 import한다.
+- `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
+- 넣을 코드가 생길 때 layer 폴더를 만든다.
+
 ## DB
 
 원본은 `supabase/migrations/`의 SQL 파일이다. DB와 타입은 여기서 파생된다.

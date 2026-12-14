@@ -1,3 +1,1 @@
-export default function HomePage() {
-  return <h1>Blip</h1>;
-}
+export { HomePage as default } from "@/_pages/home";
