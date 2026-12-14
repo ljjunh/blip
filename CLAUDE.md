@@ -51,6 +51,17 @@ pnpm test
 - `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
 - 넣을 코드가 생길 때 layer 폴더를 만든다.
 
+## web 스타일
+
+Tailwind CSS를 쓴다. 값의 원본은 피그마의 변수이고 `apps/web/src/_app/styles`에 옮겨 둔다.
+
+- 색은 `colors.css`의 의미 색만 쓴다. (`bg-base`, `text-primary`, `border-default`, `text-brand`) Tailwind의 기본 색은 없앴다.
+- 글자 크기는 `text-t1`~`text-t7`, `text-st1`~`text-st13`만 쓴다.
+- 모서리는 `rounded-sm`(8) `md`(12) `lg`(16) `xl`(20) `2xl`(28) `full`만 쓴다.
+- 간격은 피그마에 있는 값만 쓴다. `1`(4) `2`(8) `3`(12) `4`(16) `5`(20) `6`(24) `8`(32) `10`(40)
+- `text-[13px]`, `bg-[#fff]`처럼 `[ ]`로 값을 직접 넣지 않는다. 피그마에 없는 값이 필요하면 피그마에 먼저 추가한다.
+- 글자 크기를 직접 적지 않는다. toekn에 "기기의 더 큰 텍스트 설정에 따라 커지되 상한을 넘지 않는다"는 규칙이 들어 있다.
+
 ## DB
 
 원본은 `supabase/migrations/`의 SQL 파일이다. DB와 타입은 여기서 파생된다.

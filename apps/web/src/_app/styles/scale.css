@@ -1,0 +1,74 @@
+/*
+ * 모서리와 글자 크기. 피그마의 Radius, Typography Scale collection과 같다.
+ * 간격(Spacing)은 Tailwind의 기본값(1 = 4px)이 피그마와 같아서 따로 선언하지 않는다.
+ */
+
+:root {
+  /* 글자 배율. 기기의 "더 큰 텍스트" 설정을 native가 읽어 이 값을 바꾼다. 1이 100%다. */
+  --font-scale: 1;
+}
+
+@theme {
+  /* Tailwind의 기본 모서리 값을 없앤다. rounded-full은 남는다. */
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+
+  /*
+     * Tailwind의 기본 글자 크기를 없앤다.
+     * 크기 = min(기본 크기 × 배율, 상한). 큰 글자일수록 덜 커지게 token마다 상한이 있다.
+     * 기본 크기는 피그마의 px 값을 16으로 나눠 rem으로 적는다. 브라우저의 글꼴 크기 설정도 따른다.
+     * 행간은 "행간 / 글자 크기"의 비율로 적는다.
+     */
+  --text-*: initial;
+
+  --text-t1: min(calc(30 / 16 * 1rem * var(--font-scale)), 42px);
+  --text-t1--line-height: calc(40 / 30);
+  --text-st1: min(calc(29 / 16 * 1rem * var(--font-scale)), 42px);
+  --text-st1--line-height: calc(38 / 29);
+  --text-st2: min(calc(28 / 16 * 1rem * var(--font-scale)), 41px);
+  --text-st2--line-height: calc(37 / 28);
+  --text-st3: min(calc(27 / 16 * 1rem * var(--font-scale)), 41px);
+  --text-st3--line-height: calc(36 / 27);
+
+  --text-t2: min(calc(26 / 16 * 1rem * var(--font-scale)), 41px);
+  --text-t2--line-height: calc(35 / 26);
+  --text-st4: min(calc(25 / 16 * 1rem * var(--font-scale)), 41px);
+  --text-st4--line-height: calc(34 / 25);
+  --text-st5: min(calc(24 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-st5--line-height: calc(33 / 24);
+  --text-st6: min(calc(23 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-st6--line-height: calc(32 / 23);
+
+  --text-t3: min(calc(22 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-t3--line-height: calc(31 / 22);
+  --text-st7: min(calc(21 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-st7--line-height: calc(30 / 21);
+
+  --text-t4: min(calc(20 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-t4--line-height: calc(29 / 20);
+  --text-st8: min(calc(19 / 16 * 1rem * var(--font-scale)), 40px);
+  --text-st8--line-height: calc(28 / 19);
+  --text-st9: min(calc(18 / 16 * 1rem * var(--font-scale)), 39px);
+  --text-st9--line-height: calc(27 / 18);
+
+  --text-t5: min(calc(17 / 16 * 1rem * var(--font-scale)), 39px);
+  --text-t5--line-height: calc(25.5 / 17);
+  --text-st10: min(calc(16 / 16 * 1rem * var(--font-scale)), 39px);
+  --text-st10--line-height: calc(24 / 16);
+
+  --text-t6: min(calc(15 / 16 * 1rem * var(--font-scale)), 37px);
+  --text-t6--line-height: calc(22.5 / 15);
+  --text-st11: min(calc(14 / 16 * 1rem * var(--font-scale)), 36px);
+  --text-st11--line-height: calc(21 / 14);
+
+  --text-t7: min(calc(13 / 16 * 1rem * var(--font-scale)), 34px);
+  --text-t7--line-height: calc(19.5 / 13);
+  --text-st12: min(calc(12 / 16 * 1rem * var(--font-scale)), 32px);
+  --text-st12--line-height: calc(18 / 12);
+  --text-st13: min(calc(11 / 16 * 1rem * var(--font-scale)), 31px);
+  --text-st13--line-height: calc(16.5 / 11);
+}
