@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@/_app/styles/global.css";
 
 export const metadata: Metadata = {
   title: "Blip",

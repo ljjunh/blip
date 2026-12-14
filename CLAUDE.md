@@ -46,6 +46,8 @@ pnpm test
 - import는 위에서 아래로만 한다. `_app -> _pages -> features -> entities -> shared`
 - 같은 layer의 다른 slice를 import하지 않는다.
 - slice 밖에서는 그 slice의 `index.ts`에서 export한 것만 import한다.
+- slice 안에서는 필요한 파일을 상대 경로로 직접 import한다. 같은 slice의 `index.ts`를 import하지 않는다.
+- `ui/index.ts`, `model/index.ts` 같은 segment의 `index.ts`를 만들지 않는다. 순환 의존의 원인이 된다.
 - `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
 - 넣을 코드가 생길 때 layer 폴더를 만든다.
 

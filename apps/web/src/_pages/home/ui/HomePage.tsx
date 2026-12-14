@@ -1,3 +1,7 @@
 export function HomePage() {
-  return <h1>Blip</h1>;
+  return (
+    <main className="mx-auto max-w-[560px] p-4">
+      <h1 className="text-3xl font-bold">Blip</h1>
+    </main>
+  );
 }
