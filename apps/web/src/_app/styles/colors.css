@@ -1,0 +1,79 @@
+:root {
+  --purple-50: #f4f2fe;
+  --purple-100: #e9e5fd;
+  --purple-200: #d6cffa;
+  --purple-300: #c1b8f6;
+  --purple-400: #ab9ff2;
+  --purple-500: #9384e8;
+  --purple-600: #7a6ad6;
+  --purple-700: #5f52b0;
+  --purple-800: #453c80;
+  --purple-900: #2e2a4a;
+
+  --inverse-grey-50: #202027;
+  --inverse-grey-100: #2c2c35;
+  --inverse-grey-200: #3c3c47;
+  --inverse-grey-300: #4d4d59;
+  --inverse-grey-400: #62626d;
+  --inverse-grey-500: #7e7e87;
+  --inverse-grey-600: #9e9ea4;
+  --inverse-grey-700: #c3c3c6;
+  --inverse-grey-800: #e4e4e5;
+  --inverse-grey-900: #ffffff;
+
+  --dark-background: #17171c;
+  --dark-grey-background: #101013;
+
+  --red-300: #fb8890;
+  --red-400: #f66570;
+  --red-500: #f04452;
+  --red-900: #43262b;
+
+  --blue-300: #5cafe5;
+  --blue-400: #2e95db;
+  --blue-500: #0077cf;
+  --blue-900: #1e3447;
+
+  --green-400: #15c47e;
+  --white: #ffffff;
+  --grey-opacity-700: rgb(3 18 40 / 0.7);
+}
+
+@theme {
+  --color-*: initial;
+
+  /* 배경에만: bg-base */
+  --background-color-base: var(--dark-background);
+  --background-color-grey: var(--dark-grey-background);
+  --background-color-layered: var(--inverse-grey-50);
+  --background-color-floated: var(--inverse-grey-100);
+  --background-color-brand-soft: var(--purple-900);
+  --background-color-disabled: var(--inverse-grey-100);
+  --background-color-inverse: var(--inverse-grey-900);
+  --background-color-dim: var(--grey-opacity-700);
+
+  /* 글자에만: text-primary */
+  --text-color-primary: var(--inverse-grey-900);
+  --text-color-secondary: var(--inverse-grey-600);
+  --text-color-tertiary: var(--inverse-grey-500);
+  --text-color-disabled: var(--inverse-grey-400);
+  --text-color-on-brand: var(--dark-background);
+
+  /* 테두리에만: border-default */
+  --border-color-default: var(--inverse-grey-200);
+
+  /* 배경, 글자, 테두리, 아이콘 어디든: bg-brand, text-brand */
+  --color-brand: var(--purple-400);
+  --color-brand-pressed: var(--purple-500);
+  --color-up: var(--red-400);
+  --color-down: var(--blue-300);
+  --color-up-soft: var(--red-900);
+  --color-down-soft: var(--blue-900);
+  --color-success: var(--green-400);
+  --color-icon-primary: var(--inverse-grey-900);
+  --color-icon-secondary: var(--inverse-grey-500);
+  --color-chart-base: var(--inverse-grey-900);
+  --color-chart-base-muted: var(--inverse-grey-200);
+  --color-chart-accent: var(--purple-400);
+  --color-chart-accent-muted: var(--purple-700);
+}
