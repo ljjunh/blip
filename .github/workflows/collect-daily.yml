@@ -3,8 +3,7 @@ name: 매일 수집
 on:
   schedule:
     # 매일 한국 시간 20시 10분. 공시 접수가 끝난 뒤에 받는다.
-    - cron: "10 20 * * *"
-      timezone: "Asia/Seoul"
+    - cron: "10 11 * * *"
   # Actions 화면에서 직접 실행할 수 있게 한다.
   workflow_dispatch:
 
