@@ -52,6 +52,7 @@ pnpm test
 - 넣을 코드가 생길 때 layer 폴더를 만든다.
 - `shared`에는 slice가 없다. 파일을 직접 import한다. (`@/shared/api/db`)
 - DB를 읽는 파일의 첫 줄에 `import "server-only"를 적는다. Client Component가 import하면 build가 실패한다.
+- DB를 읽는 함수에는 `"use cache"`와 `cacheLife`, `cacheTag`를 적는다. 사람마다 다른 데이터는 cache 하지 않고 `<Suspense>`로 감싼다.
 
 ## web 스타일
 
