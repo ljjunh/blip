@@ -11,8 +11,7 @@ jobs:
   ownership:
     name: 지분 공시
     runs-on: ubuntu-latest
-    # 보통 20분 걸린다. 응답이 오지 않아 멈춰 있는 경우를 끊는다.
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       DART_KEY: ${{ secrets.DART_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
