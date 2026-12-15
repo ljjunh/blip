@@ -53,6 +53,8 @@ pnpm test
 - `shared`에는 slice가 없다. 파일을 직접 import한다. (`@/shared/api/db`)
 - DB를 읽는 파일의 첫 줄에 `import "server-only"를 적는다. Client Component가 import하면 build가 실패한다.
 - DB를 읽는 함수에는 `"use cache"`와 `cacheLife`, `cacheTag`를 적는다. 사람마다 다른 데이터는 cache 하지 않고 `<Suspense>`로 감싼다.
+- 화면 컴포넌트는 성공한 경우만 그린다. 기다리는 동안은 `loading.tsx`, 찾는 것이 없을 때는 `notFound()`와 `not-found.tsx`가 맡는다.
+- props의 타입은 `type`으로 선언하고 이름은 `컴포넌트이름Props`로 한다.
 
 ## web 스타일
 
