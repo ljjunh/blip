@@ -1,5 +1,5 @@
+import { CompanyIntro, getCompany } from "@/entities/company";
 import { notFound } from "next/navigation";
-import { getCompany } from "@/entities/company";
 
 type StockPageProps = {
   params: Promise<{ stockCode: string }>;
@@ -13,11 +13,12 @@ export async function StockPage({ params }: StockPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-140 p-4">
-      <h1 className="text-t2 font-bold">{company.name}</h1>
-      <p className="text-t6 text-secondary">
-        {company.stock_code} · {company.market}
-      </p>
+    <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
+      <CompanyIntro
+        name={company.name}
+        stockCode={company.stock_code}
+        market={company.market}
+      />
     </main>
   );
 }

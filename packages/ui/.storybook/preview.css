@@ -4,5 +4,5 @@
 @source "../src";
 
 body {
-  @apply bg-base text-primary;
+  @apply bg-grey text-primary;
 }
