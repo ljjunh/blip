@@ -1,4 +1,4 @@
-import { Avatar } from "@blip/ui";
+import { Avatar, Card } from "@blip/ui";
 import { marketLabel } from "../model/market-label";
 
 type CompanyIntroProps = {
@@ -11,7 +11,7 @@ export function CompanyIntro({ name, stockCode, market }: CompanyIntroProps) {
   const label = marketLabel(market);
 
   return (
-    <section className="rounded-xl bg-layered px-5 py-6">
+    <Card>
       <div className="flex items-center gap-3">
         <Avatar name={name} size={48} />
         <div className="min-w-0">
@@ -21,6 +21,6 @@ export function CompanyIntro({ name, stockCode, market }: CompanyIntroProps) {
           </p>
         </div>
       </div>
-    </section>
+    </Card>
   );
 }
