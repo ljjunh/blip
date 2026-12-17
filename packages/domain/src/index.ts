@@ -8,6 +8,8 @@ export type { Financial, RawFinancialRow } from "./financial";
 export { parseMarket } from "./market";
 export type { Market } from "./market";
 export { parseOwnershipFiling } from "./ownership-filing";
+export { profitChange } from "./profit-change";
+export type { ProfitChange } from "./profit-change";
 export type {
   OwnershipFiling,
   RawOwnershipFiling,
