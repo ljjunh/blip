@@ -14,6 +14,7 @@ pnpm 작업 공간과 Turborepo를 쓰는 모노레포다.
 | `packages/config` | 공용 TypeScript, ESLint 설정                      |
 | `packages/domain` | 화면과 DB를 모르는 순수 계산과 판정 규칙          |
 | `packages/api`    | DB 접근. DB 구조에서 생성한 타입이 여기에 있다    |
+| `packages/ui`     | 공용 컴포넌트와 색·크기 token                     |
 | `supabase/`       | DB 구조의 원본. migration SQL과 Supabase CLI 설정 |
 
 앱이나 패키지를 추가하면 이 표에도 추가한다.
@@ -58,7 +59,7 @@ pnpm test
 
 ## web 스타일
 
-Tailwind CSS를 쓴다. 값의 원본은 피그마의 변수이고 `apps/web/src/_app/styles`에 옮겨 둔다.
+Tailwind CSS를 쓴다. 값의 원본은 피그마의 변수이고 `packages/ui/src/styles`에 옮겨 둔다.
 
 - 색은 `colors.css`의 의미 색만 쓴다. (`bg-base`, `text-primary`, `border-default`, `text-brand`) Tailwind의 기본 색은 없앴다.
 - 글자 크기는 `text-t1`~`text-t7`, `text-st1`~`text-st13`만 쓴다.
