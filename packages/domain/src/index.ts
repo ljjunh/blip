@@ -14,3 +14,5 @@ export type {
   ReportType,
 } from "./ownership-filing";
 export { latestReportYear } from "./report-year";
+export { yearlyTrend } from "./yearly-trend";
+export type { YearlyTrend, YearlyValue } from "./yearly-trend";
