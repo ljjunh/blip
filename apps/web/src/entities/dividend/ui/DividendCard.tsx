@@ -1,0 +1,38 @@
+import { Card, DataRow, SectionHeader } from "@blip/ui";
+import {
+  dividendHeadline,
+  dividendRows,
+  type YearlyDividend,
+} from "../model/dividend-text";
+
+type DividendCardProps = {
+  dividends: YearlyDividend[];
+  latestYear?: number;
+};
+
+export function DividendCard({ dividends, latestYear }: DividendCardProps) {
+  const rows = dividendRows(dividends);
+
+  return (
+    <Card>
+      <SectionHeader
+        eyebrow="배당을 주나요?"
+        title={dividendHeadline(dividends, latestYear)}
+      />
+      {rows.map((row) => (
+        <DataRow
+          key={row.year}
+          label={`${row.year}년`}
+          value={row.value}
+          valueSub={row.change?.text}
+          valueSubTone={row.change?.tone}
+        />
+      ))}
+      {rows.length > 0 && (
+        <p className="pt-2 text-t7 text-tertiary">
+          한 주를 갖고 있으면 받는 현금이에요. 보통주 기준이에요.
+        </p>
+      )}
+    </Card>
+  );
+}
