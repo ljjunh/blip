@@ -234,9 +234,6 @@ importers:
       next:
         specifier: ^16.5.1
         version: 16.5.1(@babel/core@7.29.19)(@types/node@24.19.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      pretendard:
-        specifier: ^1.3.9
-        version: 1.3.9
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -298,6 +295,10 @@ importers:
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
 
   packages/ui:
+    dependencies:
+      pretendard:
+        specifier: ^1.3.9
+        version: 1.3.9
     devDependencies:
       '@blip/config':
         specifier: workspace:*

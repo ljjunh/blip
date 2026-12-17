@@ -1,5 +1,4 @@
 @import "tailwindcss";
 @import "@blip/ui/styles.css";
-@import "./font.css";
 
-@source "../../../../../packages//ui/src/";
+@source "../../../../../packages/ui/src";

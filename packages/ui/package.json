@@ -18,5 +18,8 @@
     "@blip/config": "workspace:*",
     "@types/react": "^19.3.3",
     "react": "^19.3.1"
+  },
+  "dependencies": {
+    "pretendard": "^1.3.9"
   }
 }
