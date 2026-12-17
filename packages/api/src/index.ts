@@ -6,6 +6,6 @@ export {
   upsertCompanies,
 } from "./companies";
 export { upsertDividends } from "./dividends";
-export { upsertFinancials } from "./financials";
+export { listRecentFinancials, upsertFinancials } from "./financials";
 export { upsertOwnershipFilings } from "./ownership-filings";
 export type { Database } from "./database.types";
