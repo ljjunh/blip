@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@blip/api": "workspace:*",
+    "@blip/domain": "workspace:*",
     "@blip/ui": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.3.1",

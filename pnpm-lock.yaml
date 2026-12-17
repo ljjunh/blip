@@ -228,6 +228,9 @@ importers:
       '@blip/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@blip/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@blip/ui':
         specifier: workspace:*
         version: link:../../packages/ui
