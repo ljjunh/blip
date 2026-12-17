@@ -1,2 +1,2 @@
-export { getCompany } from "./api/get-company";
+export { getCompany } from "./action/get-company";
 export { CompanyIntro } from "./ui/CompanyIntro";

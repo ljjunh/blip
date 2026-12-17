@@ -1,2 +1,2 @@
-export { getDividends } from "./api/get-dividends";
+export { getDividends } from "./action/get-dividends";
 export { DividendCard } from "./ui/DividendCard";

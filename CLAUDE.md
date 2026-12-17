@@ -50,6 +50,10 @@ pnpm test
 - slice 안에서는 필요한 파일을 상대 경로로 직접 import한다. 같은 slice의 `index.ts`를 import하지 않는다.
 - `ui/index.ts`, `model/index.ts` 같은 segment의 `index.ts`를 만들지 않는다. 순환 의존의 원인이 된다.
 - `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
+- 읽기와 쓰기를 layer로 나눈다. `entities`는 읽기만 하는 Server Component이고 `onClick`, `useState`, `router`를 쓰지 않는다. 사용자가 무언가를 바꾸는 것은 전부 `features`에 둔다.
+- `entities/<대상>/` 안의 segment는 `action`(조회 함수 `get-*.ts`), `model`(문구, 판정), `ui`다.
+- `features/<기능>/<의도>/` 안에는 `action`(Server Action), `model`(client 상태), `ui.tsx`(Client Component)를 둔다.
+- 상세 화면으로 가는 단순한 링크는 `entities`에 둘 수 있다.
 - 넣을 코드가 생길 때 layer 폴더를 만든다.
 - `shared`에는 slice가 없다. 파일을 직접 import한다. (`@/shared/api/db`)
 - DB를 읽는 파일의 첫 줄에 `import "server-only"를 적는다. Client Component가 import하면 build가 실패한다.
