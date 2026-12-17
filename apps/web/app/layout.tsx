@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body className="bg-grey text-primary">{children}</body>
+      <body className="bg-grey text-primary break-keep">{children}</body>
     </html>
   );
 }

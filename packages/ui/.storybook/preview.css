@@ -4,5 +4,5 @@
 @source "../src";
 
 body {
-  @apply bg-grey text-primary;
+  @apply bg-grey text-primary break-keep;
 }
