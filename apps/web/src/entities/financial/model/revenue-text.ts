@@ -1,6 +1,11 @@
 import { formatKrw, yearlyTrend } from "@blip/domain";
 
-type YearlyRevenue = { fiscal_year: number; revenue: number | null };
+export type YearlyRevenue = { fiscal_year: number; revenue: number | null };
+
+type RevenueChange = {
+  text: string;
+  direction: "up" | "down" | "same";
+};
 
 export function revenueHeadline(financials: YearlyRevenue[]): string | null {
   const trend = yearlyTrend(
@@ -19,7 +24,9 @@ export function revenueHeadline(financials: YearlyRevenue[]): string | null {
     : `매출이 ${verb}`;
 }
 
-export function revenueChange(financials: YearlyRevenue[]): string | null {
+export function revenueChange(
+  financials: YearlyRevenue[]
+): RevenueChange | null {
   const [latest, previous] = financials;
   if (!latest || !previous) {
     return null;
@@ -33,8 +40,10 @@ export function revenueChange(financials: YearlyRevenue[]): string | null {
 
   const diff = latest.revenue - previous.revenue;
   if (diff === 0) {
-    return "1년 전과 같아요";
+    return { text: "1년 전과 같아요", direction: "same" };
   }
-  const verb = diff > 0 ? "늘었어요" : "줄었어요";
-  return `1년 전보다 ${formatKrw(Math.abs(diff))} ${verb}`;
+  if (diff > 0) {
+    return { text: `1년 전보다 ${formatKrw(diff)} 늘었어요`, direction: "up" };
+  }
+  return { text: `1년 전보다 ${formatKrw(-diff)} 줄었어요`, direction: "down" };
 }

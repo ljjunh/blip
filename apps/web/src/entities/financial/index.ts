@@ -1,2 +1,2 @@
 export { getFinancials } from "./api/get-financials";
-export { revenueChange, revenueHeadline } from "./model/revenue-text";
+export { EarningsCard } from "./ui/EarningsCard";
