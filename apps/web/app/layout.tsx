@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import "@/_app/styles/global.css";
 
 export const metadata: Metadata = {
-  title: "Blip",
+  title: {
+    default: "Blip",
+    template: "%s | Blip",
+  },
   description: "종목 이름을 치면 그 회사를 한 화면으로 정리해 줍니다.",
 };
 
