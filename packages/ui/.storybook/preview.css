@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "../src/styles/index.css";
+
+@source "../src";
+
+body {
+  @apply bg-base text-primary;
+}
