@@ -5,6 +5,7 @@ import {
   revenueHeadline,
   type YearlyRevenue,
 } from "../model/revenue-text";
+import { RevenueChart } from "./RevenueChart";
 
 const CHANGE_CLASS = {
   up: "text-up",
@@ -43,6 +44,7 @@ export function EarningsCard({ financials }: EarningsCardProps) {
           </p>
         )}
       </div>
+      <RevenueChart financials={financials} />
     </Card>
   );
 }
