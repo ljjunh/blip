@@ -8,6 +8,8 @@ type DividendRow = {
   change?: { text: string; tone: "up" | "down" };
 };
 
+const REPORT_YEARS = 3;
+
 function formatWon(amount: number): string {
   return `${amount.toLocaleString("ko-KR")}원`;
 }
@@ -18,10 +20,12 @@ export function dividendHeadline(
 ): string {
   const latest = dividends[0];
   if (!latest) {
-    return "최근 배당 기록이 없어요";
+    return latestYear === undefined
+      ? "최근 배당 기록이 없어요"
+      : `최근 ${REPORT_YEARS}년 동안\n배당 기록이 없어요`;
   }
   if (latestYear !== undefined && latest.fiscal_year < latestYear) {
-    return `${latest.fiscal_year}년 이후로 배당 기록이 없어요`;
+    return `${latest.fiscal_year}년 이후로\n배당 기록이 없어요`;
   }
 
   const trend = yearlyTrend(
@@ -38,6 +42,17 @@ export function dividendHeadline(
   return trend.years >= 2
     ? `${trend.years}년 연속 배당을 ${verb}`
     : `배당을 ${verb}`;
+}
+
+export function dividendEmptyNote(
+  dividends: YearlyDividend[],
+  latestYear?: number
+): string | null {
+  if (dividends.length > 0 || latestYear === undefined) {
+    return null;
+  }
+  const firstYear = latestYear - REPORT_YEARS + 1;
+  return `${firstYear}년부터 ${latestYear}년까지 사업보고서 기준이에요.`;
 }
 
 export function dividendRows(dividends: YearlyDividend[]): DividendRow[] {

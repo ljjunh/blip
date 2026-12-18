@@ -1,5 +1,6 @@
 import { Card, DataRow, SectionHeader } from "@blip/ui";
 import {
+  dividendEmptyNote,
   dividendHeadline,
   dividendRows,
   type YearlyDividend,
@@ -12,6 +13,7 @@ type DividendCardProps = {
 
 export function DividendCard({ dividends, latestYear }: DividendCardProps) {
   const rows = dividendRows(dividends);
+  const emptyNote = dividendEmptyNote(dividends, latestYear);
 
   return (
     <Card>
@@ -19,6 +21,7 @@ export function DividendCard({ dividends, latestYear }: DividendCardProps) {
         eyebrow="배당을 주나요?"
         title={dividendHeadline(dividends, latestYear)}
       />
+      {emptyNote && <p className="text-t6 text-secondary">{emptyNote}</p>}
       {rows.map((row) => (
         <DataRow
           key={row.year}
