@@ -1,16 +1,15 @@
 import { formatKrw, yearlyTrend } from "@blip/domain";
-
-export type YearlyRevenue = { fiscal_year: number; revenue: number | null };
+import type { YearlyFinancial } from "./financial";
 
 type RevenueChange = {
   text: string;
   direction: "up" | "down" | "same";
 };
 
-export function revenueHeadline(financials: YearlyRevenue[]): string | null {
+export function revenueHeadline(financials: YearlyFinancial[]): string | null {
   const trend = yearlyTrend(
     financials.map((financial) => ({
-      year: financial.fiscal_year,
+      year: financial.fiscalYear,
       value: financial.revenue,
     }))
   );
@@ -25,7 +24,7 @@ export function revenueHeadline(financials: YearlyRevenue[]): string | null {
 }
 
 export function revenueChange(
-  financials: YearlyRevenue[]
+  financials: YearlyFinancial[]
 ): RevenueChange | null {
   const [latest, previous] = financials;
   if (!latest || !previous) {
@@ -34,7 +33,7 @@ export function revenueChange(
   if (latest.revenue === null || previous.revenue === null) {
     return null;
   }
-  if (latest.fiscal_year - previous.fiscal_year !== 1) {
+  if (latest.fiscalYear - previous.fiscalYear !== 1) {
     return null;
   }
 

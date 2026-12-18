@@ -1,9 +1,9 @@
 import { Card, DataRow, SectionHeader } from "@blip/ui";
+import type { YearlyDividend } from "../model/dividend";
 import {
   dividendEmptyNote,
   dividendHeadline,
   dividendRows,
-  type YearlyDividend,
 } from "../model/dividend-text";
 
 type DividendCardProps = {

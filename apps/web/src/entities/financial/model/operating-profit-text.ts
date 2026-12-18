@@ -1,9 +1,5 @@
 import { formatKrw, profitChange } from "@blip/domain";
-
-export type YearlyOperatingProfit = {
-  fiscal_year: number;
-  operating_profit: number | null;
-};
+import type { YearlyFinancial } from "./financial";
 
 type OperatingProfitChange = {
   text: string;
@@ -11,23 +7,20 @@ type OperatingProfitChange = {
 };
 
 export function operatingProfitChange(
-  financials: YearlyOperatingProfit[]
+  financials: YearlyFinancial[]
 ): OperatingProfitChange | null {
   const [latest, previous] = financials;
   if (!latest || !previous) {
     return null;
   }
-  if (latest.operating_profit === null || previous.operating_profit === null) {
+  if (latest.operatingProfit === null || previous.operatingProfit === null) {
     return null;
   }
-  if (latest.fiscal_year - previous.fiscal_year !== 1) {
+  if (latest.fiscalYear - previous.fiscalYear !== 1) {
     return null;
   }
 
-  const change = profitChange(
-    latest.operating_profit,
-    previous.operating_profit
-  );
+  const change = profitChange(latest.operatingProfit, previous.operatingProfit);
 
   switch (change.kind) {
     case "same":

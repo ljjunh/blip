@@ -1,10 +1,10 @@
 import { formatKrwCompact } from "@blip/domain";
-import type { YearlyRevenue } from "../model/revenue-text";
+import type { YearlyFinancial } from "../model/financial";
 
 const BAR_MAX_HEIGHT = 110;
 
 type RevenueChartProps = {
-  financials: YearlyRevenue[];
+  financials: YearlyFinancial[];
 };
 
 export function RevenueChart({ financials }: RevenueChartProps) {
@@ -12,7 +12,7 @@ export function RevenueChart({ financials }: RevenueChartProps) {
     .flatMap((financial) =>
       financial.revenue === null
         ? []
-        : [{ year: financial.fiscal_year, revenue: financial.revenue }]
+        : [{ year: financial.fiscalYear, revenue: financial.revenue }]
     )
     .sort((a, b) => a.year - b.year);
   if (years.length < 2) {

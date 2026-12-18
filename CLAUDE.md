@@ -51,7 +51,8 @@ pnpm test
 - `ui/index.ts`, `model/index.ts` 같은 segment의 `index.ts`를 만들지 않는다. 순환 의존의 원인이 된다.
 - `_app`, `_pages`의 밑줄은 Next.js가 `app`, `pages` 폴더를 routing으로 인식하는 것을 피하기 위한 것이다.
 - 읽기와 쓰기를 layer로 나눈다. `entities`는 읽기만 하는 Server Component이고 `onClick`, `useState`, `router`를 쓰지 않는다. 사용자가 무언가를 바꾸는 것은 전부 `features`에 둔다.
-- `entities/<대상>/` 안의 segment는 `action`(조회 함수 `get-*.ts`), `model`(문구, 판정), `ui`다.
+- `entities/<대상>/` 안의 segment는 `action`(조회 함수 `get-*.ts`), `model`(ViewModel 타입, 문구, 판정), `ui`다.
+- 조회 함수는 DB row를 그대로 돌려주지 않고 `model`의 ViewModel(camelCase)로 바꿔 돌려준다.DB column 이름은 `action` 밖에서 쓰지 않는다.
 - `features/<기능>/<의도>/` 안에는 `action`(Server Action), `model`(client 상태), `ui.tsx`(Client Component)를 둔다.
 - 상세 화면으로 가는 단순한 링크는 `entities`에 둘 수 있다.
 - 넣을 코드가 생길 때 layer 폴더를 만든다.

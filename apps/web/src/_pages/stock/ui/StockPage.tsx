@@ -15,21 +15,21 @@ export async function StockPage({ params }: StockPageProps) {
   }
 
   const [financials, dividends] = await Promise.all([
-    getFinancials(company.corp_code),
-    getDividends(company.corp_code),
+    getFinancials(company.corpCode),
+    getDividends(company.corpCode),
   ]);
 
   return (
     <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
       <CompanyIntro
         name={company.name}
-        stockCode={company.stock_code}
+        stockCode={company.stockCode}
         market={company.market}
       />
       <EarningsCard financials={financials} />
       <DividendCard
         dividends={dividends}
-        latestYear={financials[0]?.fiscal_year}
+        latestYear={financials[0]?.fiscalYear}
       />
     </main>
   );

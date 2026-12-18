@@ -1,6 +1,5 @@
 import { yearlyTrend } from "@blip/domain";
-
-export type YearlyDividend = { fiscal_year: number; per_share: number | null };
+import type { YearlyDividend } from "./dividend";
 
 type DividendRow = {
   year: number;
@@ -24,14 +23,14 @@ export function dividendHeadline(
       ? "최근 배당 기록이 없어요"
       : `최근 ${REPORT_YEARS}년 동안\n배당 기록이 없어요`;
   }
-  if (latestYear !== undefined && latest.fiscal_year < latestYear) {
-    return `${latest.fiscal_year}년 이후로\n배당 기록이 없어요`;
+  if (latestYear !== undefined && latest.fiscalYear < latestYear) {
+    return `${latest.fiscalYear}년 이후로\n배당 기록이 없어요`;
   }
 
   const trend = yearlyTrend(
     dividends.map((dividend) => ({
-      year: dividend.fiscal_year,
-      value: dividend.per_share,
+      year: dividend.fiscalYear,
+      value: dividend.perShare,
     }))
   );
   if (!trend) {
@@ -58,21 +57,21 @@ export function dividendEmptyNote(
 export function dividendRows(dividends: YearlyDividend[]): DividendRow[] {
   return dividends.map((dividend, index) => {
     const row: DividendRow = {
-      year: dividend.fiscal_year,
-      value: dividend.per_share === null ? "-" : formatWon(dividend.per_share),
+      year: dividend.fiscalYear,
+      value: dividend.perShare === null ? "-" : formatWon(dividend.perShare),
     };
 
     const previous = dividends[index + 1];
     if (
       !previous ||
-      dividend.per_share === null ||
-      previous.per_share === null ||
-      dividend.fiscal_year - previous.fiscal_year !== 1
+      dividend.perShare === null ||
+      previous.perShare === null ||
+      dividend.fiscalYear - previous.fiscalYear !== 1
     ) {
       return row;
     }
 
-    const diff = dividend.per_share - previous.per_share;
+    const diff = dividend.perShare - previous.perShare;
     if (diff > 0) {
       row.change = { text: `${formatWon(diff)} 늘었어요`, tone: "up" };
     }

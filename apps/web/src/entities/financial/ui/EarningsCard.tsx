@@ -1,14 +1,8 @@
 import { formatKrw } from "@blip/domain";
 import { Card, DataRow, SectionHeader } from "@blip/ui";
-import {
-  operatingProfitChange,
-  type YearlyOperatingProfit,
-} from "../model/operating-profit-text";
-import {
-  revenueChange,
-  revenueHeadline,
-  type YearlyRevenue,
-} from "../model/revenue-text";
+import type { YearlyFinancial } from "../model/financial";
+import { operatingProfitChange } from "../model/operating-profit-text";
+import { revenueChange, revenueHeadline } from "../model/revenue-text";
 import { RevenueChart } from "./RevenueChart";
 
 const CHANGE_CLASS = {
@@ -18,7 +12,7 @@ const CHANGE_CLASS = {
 } as const;
 
 type EarningsCardProps = {
-  financials: (YearlyRevenue & YearlyOperatingProfit)[];
+  financials: YearlyFinancial[];
 };
 
 export function EarningsCard({ financials }: EarningsCardProps) {
@@ -38,7 +32,7 @@ export function EarningsCard({ financials }: EarningsCardProps) {
       />
       <div className="flex flex-col pb-4">
         <p className="text-t7 font-medium text-secondary">
-          {latest.fiscal_year}년 매출
+          {latest.fiscalYear}년 매출
         </p>
         <p className="text-t1 font-bold">{formatKrw(latest.revenue)}</p>
         {change && (
@@ -50,12 +44,12 @@ export function EarningsCard({ financials }: EarningsCardProps) {
         )}
       </div>
       <RevenueChart financials={financials} />
-      {latest.operating_profit !== null && (
+      {latest.operatingProfit !== null && (
         <div className="pt-2">
           <DataRow
             label="영업이익"
             labelSub="본업으로 번 돈"
-            value={formatKrw(latest.operating_profit)}
+            value={formatKrw(latest.operatingProfit)}
             valueSub={profitChange?.text}
             valueSubTone={profitChange?.tone}
           />

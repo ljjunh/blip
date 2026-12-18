@@ -16,6 +16,6 @@ export async function generateStockMetadata({
 
   return {
     title: company.name,
-    description: `${company.name}(${company.stock_code})의 공시를 한 화면으로 정리했습니다.`,
+    description: `${company.name}(${company.stockCode})의 공시를 한 화면으로 정리했습니다.`,
   };
 }
