@@ -1,5 +1,6 @@
 export { Avatar } from "./Avatar";
 export { Card } from "./Card";
+export { CardSkeleton } from "./CardSkeleton";
 export { DataRow } from "./DataRow";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";

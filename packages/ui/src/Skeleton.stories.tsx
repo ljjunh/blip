@@ -15,3 +15,7 @@ export const Title: Story = {
 export const Block: Story = {
   args: { className: "h-18 w-80" },
 };
+
+export const Round: Story = {
+  args: { className: "size-12", round: true },
+};
