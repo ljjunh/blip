@@ -7,9 +7,11 @@ type CardSkeletonProps = {
 
 export function CardSkeleton({ eyebrow }: CardSkeletonProps) {
   return (
-    <Card className="flex flex-col gap-3">
-      <p className="text-t7 font-medium text-secondary">{eyebrow}</p>
-      <Skeleton className="h-6.5 w-55" />
+    <Card>
+      <div className="flex flex-col gap-1 pb-3">
+        <p className="text-t7 font-medium text-secondary">{eyebrow}</p>
+        <Skeleton className="h-7.25 w-55" />
+      </div>
       <Skeleton className="h-18 w-full" />
     </Card>
   );
