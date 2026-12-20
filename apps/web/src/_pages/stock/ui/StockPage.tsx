@@ -1,11 +1,23 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIntro, getCompany } from "@/entities/company";
-import { DividendCard, getDividends } from "@/entities/dividend";
-import { EarningsCard, getFinancials } from "@/entities/financial";
+import {
+  DividendCard,
+  DividendCardSkeleton,
+  getDividends,
+} from "@/entities/dividend";
+import {
+  EarningsCard,
+  EarningsCardSkeleton,
+  getFinancials,
+} from "@/entities/financial";
 
 type StockPageProps = {
   params: Promise<{ stockCode: string }>;
 };
+
+type Financials = ReturnType<typeof getFinancials>;
+type Dividends = ReturnType<typeof getDividends>;
 
 export async function StockPage({ params }: StockPageProps) {
   const { stockCode } = await params;
@@ -14,10 +26,9 @@ export async function StockPage({ params }: StockPageProps) {
     notFound();
   }
 
-  const [financials, dividends] = await Promise.all([
-    getFinancials(company.corpCode),
-    getDividends(company.corpCode),
-  ]);
+  // await하지 않는다. 요청만 시작하고, 기다리는 일은 각 카드의 Suspense 안에서 한다
+  const financials = getFinancials(company.corpCode);
+  const dividends = getDividends(company.corpCode);
 
   return (
     <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
@@ -26,11 +37,35 @@ export async function StockPage({ params }: StockPageProps) {
         stockCode={company.stockCode}
         market={company.market}
       />
-      <EarningsCard financials={financials} />
-      <DividendCard
-        dividends={dividends}
-        latestYear={financials[0]?.fiscalYear}
-      />
+      <Suspense fallback={<EarningsCardSkeleton />}>
+        <EarningsSection financials={financials} />
+      </Suspense>
+      <Suspense fallback={<DividendCardSkeleton />}>
+        <DividendSection dividends={dividends} financials={financials} />
+      </Suspense>
     </main>
+  );
+}
+
+async function EarningsSection({ financials }: { financials: Financials }) {
+  return <EarningsCard financials={await financials} />;
+}
+
+async function DividendSection({
+  dividends,
+  financials,
+}: {
+  dividends: Dividends;
+  financials: Financials;
+}) {
+  const [dividendList, financialList] = await Promise.all([
+    dividends,
+    financials,
+  ]);
+  return (
+    <DividendCard
+      dividends={dividendList}
+      latestYear={financialList[0]?.fiscalYear}
+    />
   );
 }
