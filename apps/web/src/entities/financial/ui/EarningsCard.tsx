@@ -4,6 +4,7 @@ import type { YearlyFinancial } from "../model/financial";
 import { operatingProfitChange } from "../model/operating-profit-text";
 import { revenueChange, revenueHeadline } from "../model/revenue-text";
 import { RevenueChart } from "./RevenueChart";
+import { EARNINGS_QUESTION } from "../model/question";
 
 const CHANGE_CLASS = {
   up: "text-up",
@@ -27,7 +28,7 @@ export function EarningsCard({ financials }: EarningsCardProps) {
   return (
     <Card>
       <SectionHeader
-        eyebrow="돈을 벌고 있나요?"
+        eyebrow={EARNINGS_QUESTION}
         title={revenueHeadline(financials) ?? "최근 매출이에요"}
       />
       <div className="flex flex-col pb-4">

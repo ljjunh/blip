@@ -5,6 +5,7 @@ import {
   dividendHeadline,
   dividendRows,
 } from "../model/dividend-text";
+import { DIVIDEND_QUESTION } from "../model/question";
 
 type DividendCardProps = {
   dividends: YearlyDividend[];
@@ -18,7 +19,7 @@ export function DividendCard({ dividends, latestYear }: DividendCardProps) {
   return (
     <Card>
       <SectionHeader
-        eyebrow="배당을 주나요?"
+        eyebrow={DIVIDEND_QUESTION}
         title={dividendHeadline(dividends, latestYear)}
       />
       {emptyNote && <p className="text-t6 text-secondary">{emptyNote}</p>}
