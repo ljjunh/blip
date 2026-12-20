@@ -6,3 +6,4 @@ export { DataRow } from "./DataRow";
 export { DataRowSkeleton } from "./DataRowSkeleton";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";
+export { StateMessage } from "./StateMessage";
