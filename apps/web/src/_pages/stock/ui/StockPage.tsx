@@ -2,15 +2,18 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIntro, getCompany } from "@/entities/company";
 import {
+  DIVIDEND_QUESTION,
   DividendCard,
   DividendCardSkeleton,
   getDividends,
 } from "@/entities/dividend";
 import {
+  EARNINGS_QUESTION,
   EarningsCard,
   EarningsCardSkeleton,
   getFinancials,
 } from "@/entities/financial";
+import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 type StockPageProps = {
   params: Promise<{ stockCode: string }>;
@@ -37,12 +40,16 @@ export async function StockPage({ params }: StockPageProps) {
         stockCode={company.stockCode}
         market={company.market}
       />
-      <Suspense fallback={<EarningsCardSkeleton />}>
-        <EarningsSection financials={financials} />
-      </Suspense>
-      <Suspense fallback={<DividendCardSkeleton />}>
-        <DividendSection dividends={dividends} financials={financials} />
-      </Suspense>
+      <CardErrorBoundary eyebrow={EARNINGS_QUESTION}>
+        <Suspense fallback={<EarningsCardSkeleton />}>
+          <EarningsSection financials={financials} />
+        </Suspense>
+      </CardErrorBoundary>
+      <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
+        <Suspense fallback={<DividendCardSkeleton />}>
+          <DividendSection dividends={dividends} financials={financials} />
+        </Suspense>
+      </CardErrorBoundary>
     </main>
   );
 }
