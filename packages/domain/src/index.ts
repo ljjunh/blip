@@ -1,5 +1,7 @@
 export { parseDartDate } from "./dart-date";
 export { parseDartNumber } from "./dart-number";
+export { currentHolders } from "./current-holders";
+export type { Holder } from "./current-holders";
 export { parseDividends } from "./dividend";
 export type { Dividend, RawDividendRow } from "./dividend";
 export { formatKrw, formatKrwCompact } from "./format-krw";
