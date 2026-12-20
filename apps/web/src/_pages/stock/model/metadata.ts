@@ -11,7 +11,7 @@ export async function generateStockMetadata({
   const { stockCode } = await params;
   const company = await getCompany(stockCode);
   if (!company) {
-    return { title: "종목을 찾지 못했습니다" };
+    return { title: "종목을 찾지 못했어요" };
   }
 
   return {
