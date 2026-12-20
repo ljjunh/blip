@@ -7,5 +7,8 @@ export {
 } from "./companies";
 export { listRecentDividends, upsertDividends } from "./dividends";
 export { listRecentFinancials, upsertFinancials } from "./financials";
-export { upsertOwnershipFilings } from "./ownership-filings";
+export {
+  listOwnershipFilings,
+  upsertOwnershipFilings,
+} from "./ownership-filings";
 export type { Database } from "./database.types";

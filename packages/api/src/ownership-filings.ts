@@ -30,3 +30,15 @@ export async function upsertOwnershipFilings(
     throw new Error(`ownership_filings upsert 실패: ${error.message}`);
   }
 }
+
+export async function listOwnershipFilings(db: DbClient, corpCode: string) {
+  const { data, error } = await db
+    .from("ownership_filings")
+    .select("rcept_no, reporter_name, received_on, ratio")
+    .eq("corp_code", corpCode)
+    .order("received_on", { ascending: false });
+  if (error) {
+    throw new Error(`ownership_filings 조회 실패: ${error.message}`);
+  }
+  return data;
+}
