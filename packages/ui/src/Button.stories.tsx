@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "./Button";
+import { Button, buttonClass } from "./Button";
 
 const meta = {
   component: Button,
@@ -28,4 +28,15 @@ export const Disabled: Story = {
 
 export const Inline: Story = {
   args: { variant: "secondary", display: "inline" },
+};
+
+export const AsLink: Story = {
+  render: () => (
+    <a
+      href="#"
+      className={buttonClass({ variant: "secondary", display: "inline" })}
+    >
+      종목 찾기
+    </a>
+  ),
 };
