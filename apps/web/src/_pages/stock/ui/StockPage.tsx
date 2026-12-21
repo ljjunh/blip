@@ -13,6 +13,12 @@ import {
   EarningsCardSkeleton,
   getFinancials,
 } from "@/entities/financial";
+import {
+  getShareholders,
+  SHAREHOLDER_QUESTION,
+  ShareholderCard,
+  ShareholderCardSkeleton,
+} from "@/entities/shareholder";
 import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 type StockPageProps = {
@@ -21,6 +27,7 @@ type StockPageProps = {
 
 type Financials = ReturnType<typeof getFinancials>;
 type Dividends = ReturnType<typeof getDividends>;
+type Shareholders = ReturnType<typeof getShareholders>;
 
 export async function StockPage({ params }: StockPageProps) {
   const { stockCode } = await params;
@@ -32,6 +39,7 @@ export async function StockPage({ params }: StockPageProps) {
   // await하지 않는다. 요청만 시작하고, 기다리는 일은 각 카드의 Suspense 안에서 한다
   const financials = getFinancials(company.corpCode);
   const dividends = getDividends(company.corpCode);
+  const shareholders = getShareholders(company.corpCode);
 
   return (
     <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
@@ -45,6 +53,11 @@ export async function StockPage({ params }: StockPageProps) {
           <EarningsSection financials={financials} />
         </Suspense>
       </CardErrorBoundary>
+      <CardErrorBoundary eyebrow={SHAREHOLDER_QUESTION}>
+        <Suspense fallback={<ShareholderCardSkeleton />}>
+          <ShareholderSection shareholders={shareholders} />
+        </Suspense>
+      </CardErrorBoundary>
       <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
         <Suspense fallback={<DividendCardSkeleton />}>
           <DividendSection dividends={dividends} financials={financials} />
@@ -56,6 +69,14 @@ export async function StockPage({ params }: StockPageProps) {
 
 async function EarningsSection({ financials }: { financials: Financials }) {
   return <EarningsCard financials={await financials} />;
+}
+
+async function ShareholderSection({
+  shareholders,
+}: {
+  shareholders: Shareholders;
+}) {
+  return <ShareholderCard shareholders={await shareholders} />;
 }
 
 async function DividendSection({
