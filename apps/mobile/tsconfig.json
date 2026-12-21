@@ -1,0 +1,3 @@
+{
+  "extends": ["expo/tsconfig.base", "@blip/config/tsconfig.base.json"]
+}
