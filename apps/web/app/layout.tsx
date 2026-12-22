@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@/_app/styles/global.css";
 
@@ -10,10 +10,16 @@ export const metadata: Metadata = {
   description: "종목 이름을 치면 그 회사를 한 화면으로 정리해 줍니다.",
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body className="bg-grey text-primary break-keep">{children}</body>
+      <body className="bg-grey text-primary break-keep pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+        {children}
+      </body>
     </html>
   );
 }
