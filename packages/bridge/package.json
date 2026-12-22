@@ -8,9 +8,12 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@blip/config": "workspace:*"
+    "@blip/config": "workspace:*",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }
