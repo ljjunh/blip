@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { BackHandler, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
 import { ErrorScreen } from "./src/ErrorScreen";
 import { color } from "./src/theme";
@@ -9,6 +9,23 @@ const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
 
 export default function App() {
   const [failed, setFailed] = useState(false);
+  const webViewRef = useRef<WebView<object>>(null);
+  const canGoBack = useRef(false);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        const webView = webViewRef.current;
+        if (webView && canGoBack.current) {
+          webView.goBack();
+          return true;
+        }
+        return false;
+      }
+    );
+    return () => subscription.remove();
+  }, []);
 
   if (!WEB_URL) {
     return (
@@ -27,9 +44,14 @@ export default function App() {
         <ErrorScreen onRetry={() => setFailed(false)} />
       ) : (
         <WebView
+          ref={webViewRef}
           source={{ uri: WEB_URL }}
           style={styles.screen}
           onError={() => setFailed(true)}
+          onNavigationStateChange={(state) => {
+            canGoBack.current = state.canGoBack;
+          }}
+          allowsBackForwardNavigationGestures
         />
       )}
     </View>
