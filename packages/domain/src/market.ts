@@ -8,6 +8,13 @@ const MARKET_BY_CORP_CLS: Record<string, Market> = {
   E: "OTHER",
 };
 
+const MARKETS: readonly string[] = Object.values(MARKET_BY_CORP_CLS);
+
+// DB에서 읽은 문자열이 시장 이름인지 확인
+export function isMarket(value: string): value is Market {
+  return MARKETS.includes(value);
+}
+
 // DART의 법인 구분(corp_cls)을 시장으로 바꿈
 export function parseMarket(corpCls: string): Market {
   const market = MARKET_BY_CORP_CLS[corpCls];

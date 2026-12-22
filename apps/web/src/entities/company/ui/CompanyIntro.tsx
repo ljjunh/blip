@@ -1,10 +1,11 @@
+import type { Market } from "@blip/domain";
 import { Avatar, Card } from "@blip/ui";
 import { marketLabel } from "../model/market-label";
 
 type CompanyIntroProps = {
   name: string;
   stockCode: string;
-  market: string | null;
+  market: Market | null;
 };
 
 export function CompanyIntro({ name, stockCode, market }: CompanyIntroProps) {

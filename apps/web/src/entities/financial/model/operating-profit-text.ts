@@ -1,9 +1,10 @@
 import { formatKrw, profitChange } from "@blip/domain";
+import type { Tone } from "@blip/ui";
 import type { YearlyFinancial } from "./financial";
 
 type OperatingProfitChange = {
   text: string;
-  tone: "up" | "down" | "neutral";
+  tone: Tone;
 };
 
 export function operatingProfitChange(

@@ -1,10 +1,11 @@
 import { yearlyTrend } from "@blip/domain";
+import type { Tone } from "@blip/ui";
 import type { YearlyDividend } from "./dividend";
 
 type DividendRow = {
   year: number;
   value: string;
-  change?: { text: string; tone: "up" | "down" };
+  change?: { text: string; tone: Tone };
 };
 
 const REPORT_YEARS = 3;

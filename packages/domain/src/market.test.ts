@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { parseMarket } from "./market";
+import { isMarket, parseMarket } from "./market";
+
+describe("isMarket", () => {
+  it("시장 이름이면 true, 아니면 false", () => {
+    expect(isMarket("KOSPI")).toBe(true);
+    expect(isMarket("OTHER")).toBe(true);
+    expect(isMarket("NASDAQ")).toBe(false);
+    expect(isMarket("")).toBe(false);
+  });
+});
 
 describe("parseMarket", () => {
   it("법인 구분을 시장으로 바꾼다", () => {

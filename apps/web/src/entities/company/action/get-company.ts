@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getCompanyByStockCode } from "@blip/api";
+import { isMarket } from "@blip/domain";
 import { db } from "@/shared/api/db";
 import type { Company } from "../model/company";
 
@@ -19,6 +20,6 @@ export async function getCompany(stockCode: string): Promise<Company | null> {
     corpCode: row.corp_code,
     stockCode: row.stock_code,
     name: row.name,
-    market: row.market,
+    market: row.market !== null && isMarket(row.market) ? row.market : null,
   };
 }

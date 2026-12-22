@@ -3,6 +3,7 @@ export { Button, buttonClass } from "./Button";
 export { Card } from "./Card";
 export { CardSkeleton } from "./CardSkeleton";
 export { DataRow } from "./DataRow";
+export type { Tone } from "./DataRow";
 export { DataRowSkeleton } from "./DataRowSkeleton";
 export { ListRow } from "./ListRow";
 export { SectionHeader } from "./SectionHeader";

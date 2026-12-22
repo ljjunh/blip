@@ -1,3 +1,4 @@
+import { REPORT_MIN_RATIO } from "./ownership-filing";
 import type { OwnershipFiling } from "./ownership-filing";
 
 type HolderFiling = Pick<
@@ -11,8 +12,6 @@ export type Holder = {
   ratio: number;
   receivedOn: string;
 };
-
-const MIN_RATIO = 5;
 
 /*
  * 공시 기록에서 지금의 대량보유자 목록을 만든다. 비율이 큰 순서로 돌려준다.
@@ -34,7 +33,7 @@ export function currentHolders(filings: HolderFiling[]): Holder[] {
     seen.add(filing.reporterName);
 
     // 5% 아래로 내려갔으면 더는 대량보유자가 아니다
-    if (filing.ratio < MIN_RATIO) continue;
+    if (filing.ratio < REPORT_MIN_RATIO) continue;
 
     holders.push({
       name: filing.reporterName,

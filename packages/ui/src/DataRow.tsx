@@ -1,4 +1,4 @@
-type Tone = "up" | "down" | "neutral";
+export type Tone = "up" | "down" | "neutral";
 
 type DataRowProps = {
   label: string;

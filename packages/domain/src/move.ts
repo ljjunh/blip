@@ -1,3 +1,4 @@
+import { REPORT_MIN_RATIO } from "./ownership-filing";
 import type { OwnershipFiling } from "./ownership-filing";
 
 type MoveFiling = Pick<
@@ -18,13 +19,11 @@ export type Move = {
   ratio: number;
 };
 
-const MIN_RATIO = 5;
-
 function moveKind(ratio: number, ratioChange: number): MoveKind {
   if (ratioChange > 0) {
     return ratioChange === ratio ? "entered" : "increased";
   }
-  return ratio < MIN_RATIO ? "exited" : "decreased";
+  return ratio < REPORT_MIN_RATIO ? "exited" : "decreased";
 }
 
 /*

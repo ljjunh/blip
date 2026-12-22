@@ -7,7 +7,7 @@ export type { Dividend, RawDividendRow } from "./dividend";
 export { formatKrw, formatKrwCompact } from "./format-krw";
 export { parseFinancials } from "./financial";
 export type { Financial, RawFinancialRow } from "./financial";
-export { parseMarket } from "./market";
+export { isMarket, parseMarket } from "./market";
 export type { Market } from "./market";
 export { recentMoves } from "./move";
 export type { Move, MoveKind } from "./move";

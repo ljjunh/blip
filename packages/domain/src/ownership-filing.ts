@@ -4,6 +4,9 @@ import { parseDartNumber } from "./dart-number";
 // 대량보유 보고의 종류. 일반은 경영 참여 목적, 약식은 단순 투자 목적
 export type ReportType = "일반" | "약식";
 
+// 대량보유 보고 의무가 생기는 비율(%)
+export const REPORT_MIN_RATIO = 5;
+
 // DART 대량보유 공시(majorstock) 응답의 항목 하나
 export type RawOwnershipFiling = {
   rcept_no: string;
