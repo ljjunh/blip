@@ -1,5 +1,6 @@
-export type YearlyFinancial = {
-  fiscalYear: number;
-  revenue: number | null;
-  operatingProfit: number | null;
-};
+import type { Financial } from "@blip/domain";
+
+export type YearlyFinancial = Pick<
+  Financial,
+  "fiscalYear" | "revenue" | "operatingProfit"
+>;

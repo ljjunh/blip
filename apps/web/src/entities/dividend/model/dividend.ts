@@ -1,4 +1,3 @@
-export type YearlyDividend = {
-  fiscalYear: number;
-  perShare: number | null;
-};
+import type { Dividend } from "@blip/domain";
+
+export type YearlyDividend = Pick<Dividend, "fiscalYear" | "perShare">;
