@@ -1,0 +1,4 @@
+{
+  "extends": "@blip/config/tsconfig.base.json",
+  "include": ["src"]
+}

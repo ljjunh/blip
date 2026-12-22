@@ -15,6 +15,7 @@ pnpm 작업 공간과 Turborepo를 쓰는 모노레포다.
 | `packages/domain` | 화면과 DB를 모르는 순수 계산과 판정 규칙          |
 | `packages/api`    | DB 접근. DB 구조에서 생성한 타입이 여기에 있다    |
 | `packages/ui`     | 공용 컴포넌트와 색·크기 token                     |
+| `packages/bridge` | web과 mobile이 주고받는 메시지의 type             |
 | `supabase/`       | DB 구조의 원본. migration SQL과 Supabase CLI 설정 |
 | `apps/mobile`     | web을 WebView로 띄우는 앱 셸. Expo                |
 

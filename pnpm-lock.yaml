@@ -304,6 +304,12 @@ importers:
         specifier: workspace:*
         version: link:../config
 
+  packages/bridge:
+    devDependencies:
+      '@blip/config':
+        specifier: workspace:*
+        version: link:../config
+
   packages/config:
     dependencies:
       '@eslint/js':
