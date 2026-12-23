@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FixedBottomCTA } from "@blip/ui";
 import { notFound } from "next/navigation";
 import { CompanyIntro, getCompany } from "@/entities/company";
 import {
@@ -25,6 +26,8 @@ import {
   ShareholderCard,
   ShareholderCardSkeleton,
 } from "@/entities/shareholder";
+import { getWatch } from "@/entities/watch";
+import { WatchToggle } from "@/features/watch/index.client";
 import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 type StockPageProps = {
@@ -50,33 +53,41 @@ export async function StockPage({ params }: StockPageProps) {
   const moves = getMoves(company.corpCode);
 
   return (
-    <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
-      <CompanyIntro
-        name={company.name}
-        stockCode={company.stockCode}
-        market={company.market}
-      />
-      <CardErrorBoundary eyebrow={EARNINGS_QUESTION}>
-        <Suspense fallback={<EarningsCardSkeleton />}>
-          <EarningsSection financials={financials} />
-        </Suspense>
-      </CardErrorBoundary>
-      <CardErrorBoundary eyebrow={SHAREHOLDER_QUESTION}>
-        <Suspense fallback={<ShareholderCardSkeleton />}>
-          <ShareholderSection shareholders={shareholders} />
-        </Suspense>
-      </CardErrorBoundary>
-      <CardErrorBoundary eyebrow={MOVE_QUESTION}>
-        <Suspense fallback={<MoveCardSkeleton />}>
-          <MoveSection moves={moves} />
-        </Suspense>
-      </CardErrorBoundary>
-      <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
-        <Suspense fallback={<DividendCardSkeleton />}>
-          <DividendSection dividends={dividends} financials={financials} />
-        </Suspense>
-      </CardErrorBoundary>
-    </main>
+    <>
+      <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-28">
+        <CompanyIntro
+          name={company.name}
+          stockCode={company.stockCode}
+          market={company.market}
+        />
+        <CardErrorBoundary eyebrow={EARNINGS_QUESTION}>
+          <Suspense fallback={<EarningsCardSkeleton />}>
+            <EarningsSection financials={financials} />
+          </Suspense>
+        </CardErrorBoundary>
+        <CardErrorBoundary eyebrow={SHAREHOLDER_QUESTION}>
+          <Suspense fallback={<ShareholderCardSkeleton />}>
+            <ShareholderSection shareholders={shareholders} />
+          </Suspense>
+        </CardErrorBoundary>
+        <CardErrorBoundary eyebrow={MOVE_QUESTION}>
+          <Suspense fallback={<MoveCardSkeleton />}>
+            <MoveSection moves={moves} />
+          </Suspense>
+        </CardErrorBoundary>
+        <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
+          <Suspense fallback={<DividendCardSkeleton />}>
+            <DividendSection dividends={dividends} financials={financials} />
+          </Suspense>
+        </CardErrorBoundary>
+      </main>
+      <Suspense fallback={null}>
+        <WatchSection
+          stockCode={company.stockCode}
+          corpCode={company.corpCode}
+        />
+      </Suspense>
+    </>
   );
 }
 
@@ -112,5 +123,21 @@ async function DividendSection({
       dividends={dividendList}
       latestYear={financialList[0]?.fiscalYear}
     />
+  );
+}
+
+async function WatchSection({
+  stockCode,
+  corpCode,
+}: {
+  stockCode: string;
+  corpCode: string;
+}) {
+  const watching = await getWatch(corpCode).catch(() => false);
+
+  return (
+    <FixedBottomCTA>
+      <WatchToggle stockCode={stockCode} watching={watching} />
+    </FixedBottomCTA>
   );
 }
