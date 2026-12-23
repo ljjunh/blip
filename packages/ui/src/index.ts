@@ -5,6 +5,7 @@ export { CardSkeleton } from "./CardSkeleton";
 export { DataRow } from "./DataRow";
 export type { Tone } from "./tone";
 export { DataRowSkeleton } from "./DataRowSkeleton";
+export { FixedBottomCTA } from "./FixedBottomCTA";
 export { ListRow } from "./ListRow";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";
