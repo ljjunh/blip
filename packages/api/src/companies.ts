@@ -65,3 +65,26 @@ export async function getCompanyByStockCode(db: DbClient, stockCode: string) {
   }
   return data;
 }
+
+const SEARCH_LIMIT = 20;
+const STOCK_CODE_PREFIX = /^[0-9A-Z]{1,6}$/;
+
+// 이름이나 종목 코드의 앞부분으로 상장 회사를 찾는다
+export async function searchListedCompanies(db: DbClient, keyword: string) {
+  const isStockCode = STOCK_CODE_PREFIX.test(keyword);
+  // LIKE에서 뜻이 있는 글자(%, _, \)는 글자 그대로 찾도록 막는다
+  const escaped = keyword.replace(/[\\%_]/g, "\\$&");
+
+  const { data, error } = await db
+    .from("companies")
+    .select("corp_code, stock_code, name, market")
+    .in("market", ["KOSPI", "KOSDAQ", "KONEX"])
+    .ilike(isStockCode ? "stock_code" : "name", `${escaped}%`)
+    .order("name")
+    .limit(SEARCH_LIMIT);
+
+  if (error) {
+    throw new Error(`companies 검색 실패: ${error.message}`);
+  }
+  return data;
+}

@@ -3,6 +3,7 @@ export type { DbClient } from "./client";
 export {
   getCompanyByStockCode,
   listListedCorpCodes,
+  searchListedCompanies,
   upsertCompanies,
 } from "./companies";
 export { ensureDevice } from "./devices";
