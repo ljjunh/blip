@@ -1,6 +1,6 @@
 import type { Market } from "@blip/domain";
 import { Avatar, Card } from "@blip/ui";
-import { marketLabel } from "../model/market-label";
+import { stockCaption } from "../model/company-text";
 
 type CompanyIntroProps = {
   name: string;
@@ -9,8 +9,6 @@ type CompanyIntroProps = {
 };
 
 export function CompanyIntro({ name, stockCode, market }: CompanyIntroProps) {
-  const label = marketLabel(market);
-
   return (
     <Card>
       <div className="flex items-center gap-3">
@@ -18,7 +16,7 @@ export function CompanyIntro({ name, stockCode, market }: CompanyIntroProps) {
         <div className="min-w-0">
           <h1 className="text-t2 font-bold">{name}</h1>
           <p className="text-t7 text-secondary">
-            {label ? `${stockCode} · ${label}` : stockCode}
+            {stockCaption({ stockCode, market })}
           </p>
         </div>
       </div>
