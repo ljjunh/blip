@@ -5,10 +5,16 @@ export {
   listListedCorpCodes,
   upsertCompanies,
 } from "./companies";
+export { ensureDevice } from "./devices";
 export { listRecentDividends, upsertDividends } from "./dividends";
 export { listRecentFinancials, upsertFinancials } from "./financials";
 export {
   listOwnershipFilings,
   upsertOwnershipFilings,
 } from "./ownership-filings";
+export {
+  isCompanyWatched,
+  unwatchCompany,
+  watchCompany,
+} from "./watched-companies";
 export type { Database } from "./database.types";
