@@ -43,20 +43,20 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          platform: string
+          platform: string | null
           push_token: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id: string
-          platform: string
+          platform?: string | null
           push_token?: string | null
         }
         Update: {
           created_at?: string
           id?: string
-          platform?: string
+          platform?: string | null
           push_token?: string | null
         }
         Relationships: []
