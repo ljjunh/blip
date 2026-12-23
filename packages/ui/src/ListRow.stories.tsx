@@ -29,3 +29,22 @@ export const LongTitle: Story = {
 export const TitleOnly: Story = {
   args: { subtitle: undefined, value: undefined },
 };
+
+export const ChangeDown: Story = {
+  args: {
+    subtitle: "10월 2일 공시",
+    value: "1.03%p 줄임",
+    valueTone: "down",
+    valueSub: "지분 10.86%",
+  },
+};
+
+export const ChangeUp: Story = {
+  args: {
+    title: "베어링자산운용",
+    subtitle: "9월 14일 공시",
+    value: "새로 들어옴",
+    valueTone: "up",
+    valueSub: "지분 5.01%",
+  },
+};

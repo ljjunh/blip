@@ -6,7 +6,6 @@ export { DataRow } from "./DataRow";
 export type { Tone } from "./tone";
 export { DataRowSkeleton } from "./DataRowSkeleton";
 export { ListRow } from "./ListRow";
-export { MoveRow } from "./MoveRow";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";
 export { StateMessage } from "./StateMessage";

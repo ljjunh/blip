@@ -1,4 +1,4 @@
-import { Card, MoveRow, SectionHeader } from "@blip/ui";
+import { Card, ListRow, SectionHeader } from "@blip/ui";
 import type { Move } from "../model/move";
 import { moveHeadline, moveNote, moveRows } from "../model/move-text";
 import { MOVE_QUESTION } from "../model/question";
@@ -17,7 +17,7 @@ export function MoveCard({ moves }: MoveCardProps) {
         <ul>
           {rows.map((row) => (
             <li key={row.rceptNo}>
-              <MoveRow
+              <ListRow
                 title={row.name}
                 subtitle={row.filedOn}
                 value={row.change}
