@@ -48,3 +48,12 @@ export const ChangeUp: Story = {
     valueSub: "지분 5.01%",
   },
 };
+
+export const WithChevron: Story = {
+  args: {
+    title: "한솔케미칼",
+    subtitle: "014680 · 코스피",
+    value: undefined,
+    chevron: true,
+  },
+};

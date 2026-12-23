@@ -1,6 +1,7 @@
 import { Avatar } from "./Avatar";
 import { TONE_CLASS } from "./tone";
 import type { Tone } from "./tone";
+import { ChevronIcon } from "./ChevronIcon";
 
 type ListRowProps = {
   title: string;
@@ -8,6 +9,7 @@ type ListRowProps = {
   value?: string;
   valueTone?: Tone;
   valueSub?: string;
+  chevron?: boolean;
 };
 
 export function ListRow({
@@ -16,6 +18,7 @@ export function ListRow({
   value,
   valueTone,
   valueSub,
+  chevron,
 }: ListRowProps) {
   return (
     <div className="flex items-center gap-3 py-3">
@@ -38,6 +41,7 @@ export function ListRow({
           )}
         </div>
       )}
+      {chevron && <ChevronIcon />}
     </div>
   );
 }
