@@ -38,7 +38,7 @@ export function WatchToggle({ stockCode, watching }: WatchToggleProps) {
         disabled={pending}
         onClick={handleClick}
       >
-        {watching ? "알림 그만 받기" : "큰손이 움직이면 알림 받기"}
+        {watching ? "알림 받는 중" : "큰손이 움직이면 알림 받기"}
       </Button>
     </div>
   );
