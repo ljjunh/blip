@@ -14,6 +14,12 @@ import {
   getFinancials,
 } from "@/entities/financial";
 import {
+  getMoves,
+  MOVE_QUESTION,
+  MoveCard,
+  MoveCardSkeleton,
+} from "@/entities/move";
+import {
   getShareholders,
   SHAREHOLDER_QUESTION,
   ShareholderCard,
@@ -28,6 +34,7 @@ type StockPageProps = {
 type Financials = ReturnType<typeof getFinancials>;
 type Dividends = ReturnType<typeof getDividends>;
 type Shareholders = ReturnType<typeof getShareholders>;
+type Moves = ReturnType<typeof getMoves>;
 
 export async function StockPage({ params }: StockPageProps) {
   const { stockCode } = await params;
@@ -40,6 +47,7 @@ export async function StockPage({ params }: StockPageProps) {
   const financials = getFinancials(company.corpCode);
   const dividends = getDividends(company.corpCode);
   const shareholders = getShareholders(company.corpCode);
+  const moves = getMoves(company.corpCode);
 
   return (
     <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-6">
@@ -56,6 +64,11 @@ export async function StockPage({ params }: StockPageProps) {
       <CardErrorBoundary eyebrow={SHAREHOLDER_QUESTION}>
         <Suspense fallback={<ShareholderCardSkeleton />}>
           <ShareholderSection shareholders={shareholders} />
+        </Suspense>
+      </CardErrorBoundary>
+      <CardErrorBoundary eyebrow={MOVE_QUESTION}>
+        <Suspense fallback={<MoveCardSkeleton />}>
+          <MoveSection moves={moves} />
         </Suspense>
       </CardErrorBoundary>
       <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
@@ -77,6 +90,10 @@ async function ShareholderSection({
   shareholders: Shareholders;
 }) {
   return <ShareholderCard shareholders={await shareholders} />;
+}
+
+async function MoveSection({ moves }: { moves: Moves }) {
+  return <MoveCard moves={await moves} />;
 }
 
 async function DividendSection({
