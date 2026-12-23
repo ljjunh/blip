@@ -1,4 +1,5 @@
-export type Tone = "up" | "down" | "neutral";
+import { TONE_CLASS } from "./tone";
+import type { Tone } from "./tone";
 
 type DataRowProps = {
   label: string;
@@ -6,12 +7,6 @@ type DataRowProps = {
   value: string;
   valueSub?: string;
   valueSubTone?: Tone;
-};
-
-const TONE_CLASS: Record<Tone, string> = {
-  up: "text-up",
-  down: "text-down",
-  neutral: "text-tertiary",
 };
 
 export function DataRow({
