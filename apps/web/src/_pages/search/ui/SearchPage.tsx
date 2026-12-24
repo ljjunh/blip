@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { Navigator } from "@blip/ui";
+import { BackButton } from "@/shared/ui/BackButton";
 import { CompanySearchResult, searchCompanies } from "@/entities/company";
 import { CompanySearchField } from "@/features/company/index.client";
 
@@ -8,11 +10,14 @@ type SearchPageProps = {
 
 export function SearchPage({ searchParams }: SearchPageProps) {
   return (
-    <main className="mx-auto flex max-w-140 flex-col gap-5 px-4 pt-2 pb-6">
-      <Suspense fallback={null}>
-        <SearchContent searchParams={searchParams} />
-      </Suspense>
-    </main>
+    <>
+      <Navigator leading={<BackButton />} />
+      <main className="mx-auto flex max-w-140 flex-col gap-5 px-4 pt-2 pb-6">
+        <Suspense fallback={null}>
+          <SearchContent searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

@@ -1,4 +1,5 @@
 export { Avatar } from "./Avatar";
+export { BackIcon } from "./BackIcon";
 export { Button, buttonClass } from "./Button";
 export { Card } from "./Card";
 export { CardSkeleton } from "./CardSkeleton";
@@ -7,6 +8,7 @@ export type { Tone } from "./tone";
 export { DataRowSkeleton } from "./DataRowSkeleton";
 export { FixedBottomCTA } from "./FixedBottomCTA";
 export { ListRow } from "./ListRow";
+export { Navigator } from "./Navigator";
 export { SearchField } from "./SearchField";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";

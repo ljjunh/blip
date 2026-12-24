@@ -17,7 +17,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body className="bg-grey text-primary break-keep pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <body className="bg-grey text-primary break-keep pb-[env(safe-area-inset-bottom)]">
         {children}
       </body>
     </html>
