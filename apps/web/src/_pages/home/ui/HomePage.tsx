@@ -8,6 +8,7 @@ import {
   LatestMovesCard,
   LatestMovesCardSkeleton,
 } from "@/entities/move";
+import { RecentStocks } from "@/entities/recent-stock";
 import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 export function HomePage() {
@@ -15,9 +16,14 @@ export function HomePage() {
     <>
       <Navigator title="Blip" />
       <main className="mx-auto flex max-w-140 flex-col gap-6 px-4 pt-2 pb-8">
-        <Link href="/search" className="block">
-          <SearchFieldPlaceholder>{SEARCH_PLACEHOLDER}</SearchFieldPlaceholder>
-        </Link>
+        <div className="flex flex-col gap-4">
+          <Link href="/search" className="block">
+            <SearchFieldPlaceholder>
+              {SEARCH_PLACEHOLDER}
+            </SearchFieldPlaceholder>
+          </Link>
+          <RecentStocks />
+        </div>
         <CardErrorBoundary eyebrow={LATEST_MOVES_LABEL}>
           <Suspense fallback={<LatestMovesCardSkeleton />}>
             <LatestMovesSection />

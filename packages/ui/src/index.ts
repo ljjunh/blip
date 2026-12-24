@@ -13,3 +13,4 @@ export { SearchField, SearchFieldPlaceholder } from "./SearchField";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";
 export { StateMessage } from "./StateMessage";
+export { StockChip } from "./StockChip";

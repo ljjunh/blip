@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { FixedBottomCTA } from "@blip/ui";
 import { notFound } from "next/navigation";
+import { RecordRecentStock } from "@/features/recent-stock/index.client";
 import { CompanyIntro, getCompany } from "@/entities/company";
 import {
   DIVIDEND_QUESTION,
@@ -54,6 +55,7 @@ export async function StockPage({ params }: StockPageProps) {
 
   return (
     <>
+      <RecordRecentStock stockCode={company.stockCode} name={company.name} />
       <main className="mx-auto flex max-w-140 flex-col gap-3 px-4 pt-2 pb-28">
         <CompanyIntro
           name={company.name}
