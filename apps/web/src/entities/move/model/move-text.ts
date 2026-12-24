@@ -1,5 +1,5 @@
 import type { Tone } from "@blip/ui";
-import type { CompanyMove, Move, MoveKind } from "./move";
+import type { CompanyMove, FilingEntry, Move, MoveKind } from "./move";
 
 type MoveValue = {
   change: string;
@@ -22,11 +22,12 @@ type LatestMoveRow = MoveValue & {
 
 const MAX_ROWS = 5;
 
-const MOVE_TONE: Record<MoveKind, Tone> = {
+const MOVE_TONE: Record<FilingEntry["kind"], Tone> = {
   entered: "up",
   increased: "up",
   decreased: "down",
   exited: "down",
+  unchanged: "neutral",
 };
 
 export function moveHeadline(moves: Move[]): string {
@@ -91,17 +92,19 @@ export function latestRows(moves: CompanyMove[]): LatestMoveRow[] {
   }));
 }
 
-function moveValue(move: Move): MoveValue {
+export function moveValue(
+  entry: Pick<FilingEntry, "kind" | "ratioChange" | "ratio">
+): MoveValue {
   return {
-    change: changeText(move),
-    tone: MOVE_TONE[move.kind],
-    ratio: `지분 ${move.ratio.toFixed(2)}%`,
+    change: changeText(entry),
+    tone: MOVE_TONE[entry.kind],
+    ratio: `지분 ${entry.ratio.toFixed(2)}%`,
   };
 }
 
-function changeText(move: Move): string {
-  const change = `${move.ratioChange.toFixed(2)}%p`;
-  switch (move.kind) {
+function changeText(entry: Pick<FilingEntry, "kind" | "ratioChange">): string {
+  const change = `${entry.ratioChange.toFixed(2)}%p`;
+  switch (entry.kind) {
     case "entered":
       return "새로 들어옴";
     case "increased":
@@ -110,12 +113,19 @@ function changeText(move: Move): string {
       return `${change} 줄임`;
     case "exited":
       return "5% 아래로 줄임";
+    case "unchanged":
+      return "변화 없음";
   }
+}
+
+// "2026-10-02" → "10월 2일"
+export function formatDay(receivedOn: string): string {
+  const month = Number(receivedOn.slice(5, 7));
+  const day = Number(receivedOn.slice(8, 10));
+  return `${month}월 ${day}일`;
 }
 
 // "2026-10-02" → "10월 2일 공시"
 function formatFiledOn(receivedOn: string): string {
-  const month = Number(receivedOn.slice(5, 7));
-  const day = Number(receivedOn.slice(8, 10));
-  return `${month}월 ${day}일 공시`;
+  return `${formatDay(receivedOn)} 공시`;
 }

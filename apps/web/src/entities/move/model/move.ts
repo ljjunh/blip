@@ -1,6 +1,6 @@
 import type { Move } from "@blip/domain";
 
-export type { Move, MoveKind } from "@blip/domain";
+export type { FilingEntry, InvestorGroup, Move, MoveKind } from "@blip/domain";
 
 // 어느 회사에서 일어난 움직임인지까지 아는 것
 export type CompanyMove = Move & {
