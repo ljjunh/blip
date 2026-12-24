@@ -67,21 +67,23 @@ export async function getCompanyByStockCode(db: DbClient, stockCode: string) {
 }
 
 const SEARCH_LIMIT = 20;
-const STOCK_CODE_PREFIX = /^[0-9A-Z]{1,6}$/;
+// 종목 코드에 쓰이는 글자(숫자와 영문 대문자)로만 된 검색어
+const CODE_LIKE = /^[0-9A-Z]{1,6}$/;
 
 // 이름이나 종목 코드의 앞부분으로 상장 회사를 찾는다
 export async function searchListedCompanies(db: DbClient, keyword: string) {
-  const isStockCode = STOCK_CODE_PREFIX.test(keyword);
-  // LIKE에서 뜻이 있는 글자(%, _, \)는 글자 그대로 찾도록 막는다
-  const escaped = keyword.replace(/[\\%_]/g, "\\$&");
-
-  const { data, error } = await db
+  const listed = db
     .from("companies")
     .select("corp_code, stock_code, name, market")
-    .in("market", ["KOSPI", "KOSDAQ", "KONEX"])
-    .ilike(isStockCode ? "stock_code" : "name", `${escaped}%`)
-    .order("name")
-    .limit(SEARCH_LIMIT);
+    .in("market", ["KOSPI", "KOSDAQ", "KONEX"]);
+
+  // 영문자와 숫자뿐이면 종목 코드일 수도, 회사 이름일 수도 있다(SK, LG). 둘 다 찾는다
+  const matched = CODE_LIKE.test(keyword)
+    ? listed.or(`name.ilike.${keyword}%,stock_code.ilike.${keyword}%`)
+    : // LIKE에서 뜻이 있는 글자(%, _, \)는 글자 그대로 찾도록 막는다
+      listed.ilike("name", `${keyword.replace(/[\\%_]/g, "\\$&")}%`);
+
+  const { data, error } = await matched.order("name").limit(SEARCH_LIMIT);
 
   if (error) {
     throw new Error(`companies 검색 실패: ${error.message}`);
