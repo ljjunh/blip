@@ -54,13 +54,16 @@ export function FilingList({ stockCode, entries, by }: FilingListProps) {
             <ul>
               {month.rows.map((row) => (
                 <li key={row.rceptNo}>
-                  <ListRow
-                    title={row.name}
-                    subtitle={row.caption}
-                    value={row.change}
-                    valueTone={row.tone}
-                    valueSub={row.ratio}
-                  />
+                  <Link href={`/filings/${row.rceptNo}`}>
+                    <ListRow
+                      title={row.name}
+                      subtitle={row.caption}
+                      value={row.change}
+                      valueTone={row.tone}
+                      valueSub={row.ratio}
+                      chevron
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
