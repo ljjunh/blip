@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import * as WebBrowser from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
 import { BackHandler, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
@@ -6,6 +7,10 @@ import { ErrorScreen } from "./src/ErrorScreen";
 import { color } from "./src/theme";
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
+
+function isBlipUrl(url: string): boolean {
+  return url === WEB_URL || url.startsWith(`${WEB_URL}/`);
+}
 
 export default function App() {
   const [failed, setFailed] = useState(false);
@@ -53,6 +58,15 @@ export default function App() {
           }}
           allowsBackForwardNavigationGestures
           keyboardDisplayRequiresUserAction={false}
+          setSupportMultipleWindows={false}
+          onShouldStartLoadWithRequest={(request) => {
+            if (isBlipUrl(request.url) || !request.url.startsWith("http")) {
+              return true;
+            }
+            // 바깥 site는 WebView 대신 인앱 브라우저로 연다
+            void WebBrowser.openBrowserAsync(request.url);
+            return false;
+          }}
         />
       )}
     </View>
