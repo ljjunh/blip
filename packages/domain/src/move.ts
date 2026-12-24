@@ -47,3 +47,21 @@ export function recentMoves(filings: MoveFiling[], since: string): Move[] {
       ratio: filing.ratio,
     }));
 }
+
+// 대량보유자가 변동을 새로 보고해야 하는 지분 변화(%p)
+const MAJOR_CHANGE = 1;
+
+/*
+ * 움직임 가운데 지분이 1%p 이상 바뀐 것만 골라, 크게 바뀐 순서로 돌려준다.
+ * 같은 크기면 공시 번호가 큰 것(나중에 올라온 것)이 먼저다.
+ */
+export function majorMoves<T extends Pick<Move, "rceptNo" | "ratioChange">>(
+  moves: T[]
+): T[] {
+  return moves
+    .filter((move) => move.ratioChange >= MAJOR_CHANGE)
+    .sort(
+      (a, b) =>
+        b.ratioChange - a.ratioChange || b.rceptNo.localeCompare(a.rceptNo)
+    );
+}

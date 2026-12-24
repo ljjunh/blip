@@ -1,1 +1,15 @@
+import type { Move } from "@blip/domain";
+
 export type { Move, MoveKind } from "@blip/domain";
+
+// 어느 회사에서 일어난 움직임인지까지 아는 것
+export type CompanyMove = Move & {
+  companyName: string;
+  stockCode: string;
+};
+
+// 가장 최근에 공시가 들어온 날과, 그날의 큰 움직임
+export type LatestMoves = {
+  receivedOn: string;
+  moves: CompanyMove[];
+};

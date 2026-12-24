@@ -4,6 +4,7 @@ import { listOwnershipFilings } from "@blip/api";
 import { recentMoves } from "@blip/domain";
 import { db } from "@/shared/api/db";
 import type { Move } from "../model/move";
+import { toFiling } from "./to-filing";
 
 const RECENT_MONTHS = 3;
 
@@ -14,16 +15,7 @@ export async function getMoves(corpCode: string): Promise<Move[]> {
   cacheTag("ownership");
 
   const rows = await listOwnershipFilings(db, corpCode);
-  return recentMoves(
-    rows.map((row) => ({
-      rceptNo: row.rcept_no,
-      reporterName: row.reporter_name,
-      receivedOn: row.received_on,
-      ratio: row.ratio,
-      ratioChange: row.ratio_change,
-    })),
-    monthsAgo(RECENT_MONTHS)
-  );
+  return recentMoves(rows.map(toFiling), monthsAgo(RECENT_MONTHS));
 }
 
 // 오늘에서 n달 전의 날짜(YYYY-MM-DD)

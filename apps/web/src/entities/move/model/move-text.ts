@@ -1,13 +1,23 @@
 import type { Tone } from "@blip/ui";
-import type { Move, MoveKind } from "./move";
+import type { CompanyMove, Move, MoveKind } from "./move";
 
-type MoveRow = {
-  rceptNo: string;
-  name: string;
-  filedOn: string;
+type MoveValue = {
   change: string;
   tone: Tone;
   ratio: string;
+};
+
+type MoveRow = MoveValue & {
+  rceptNo: string;
+  name: string;
+  filedOn: string;
+};
+
+type LatestMoveRow = MoveValue & {
+  rceptNo: string;
+  name: string;
+  companyName: string;
+  stockCode: string;
 };
 
 const MAX_ROWS = 5;
@@ -30,9 +40,7 @@ export function moveRows(moves: Move[]): MoveRow[] {
     rceptNo: move.rceptNo,
     name: move.name,
     filedOn: formatFiledOn(move.receivedOn),
-    change: changeText(move),
-    tone: MOVE_TONE[move.kind],
-    ratio: `지분 ${move.ratio.toFixed(2)}%`,
+    ...moveValue(move),
   }));
 }
 
@@ -43,6 +51,52 @@ export function moveNote(moves: Move[]): string {
   }
   lines.push("5% 넘게 가진 곳은 지분이 1%p 넘게 바뀌면 공시해요.");
   return lines.join("\n");
+}
+
+export const LATEST_NOTE =
+  "공시는 실제로 사고판 날보다 최대 5영업일 늦게 올라와요.";
+
+export function latestEyebrow(receivedOn: string): string {
+  return formatFiledOn(receivedOn);
+}
+
+export function latestHeadline(moves: Move[]): string {
+  return moves.length === 0
+    ? "지분을 크게 바꾼\n큰손이 없어요"
+    : `큰손 ${moves.length}곳이\n지분을 바꿨어요`;
+}
+
+// "새로 들어온 곳 4 · 늘린 곳 3 · 줄인 곳 5". 0인 묶음은 뺀다
+export function latestSummary(moves: Move[]): string {
+  const count = (...kinds: MoveKind[]) =>
+    moves.filter((move) => kinds.includes(move.kind)).length;
+
+  return [
+    { label: "새로 들어온 곳", count: count("entered") },
+    { label: "늘린 곳", count: count("increased") },
+    { label: "줄인 곳", count: count("decreased", "exited") },
+  ]
+    .filter((group) => group.count > 0)
+    .map((group) => `${group.label} ${group.count}`)
+    .join(" · ");
+}
+
+export function latestRows(moves: CompanyMove[]): LatestMoveRow[] {
+  return moves.slice(0, MAX_ROWS).map((move) => ({
+    rceptNo: move.rceptNo,
+    name: move.name,
+    companyName: move.companyName,
+    stockCode: move.stockCode,
+    ...moveValue(move),
+  }));
+}
+
+function moveValue(move: Move): MoveValue {
+  return {
+    change: changeText(move),
+    tone: MOVE_TONE[move.kind],
+    ratio: `지분 ${move.ratio.toFixed(2)}%`,
+  };
 }
 
 function changeText(move: Move): string {

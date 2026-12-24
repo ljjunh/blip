@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recentMoves } from "./move";
+import { majorMoves, recentMoves } from "./move";
 
 function filing(
   rceptNo: string,
@@ -79,5 +79,42 @@ describe("recentMoves", () => {
     );
 
     expect(moves.map((move) => move.name)).toEqual(["다", "나", "가"]);
+  });
+});
+
+describe("majorMoves", () => {
+  it("1%p 이상 바뀐 것만 남기고, 1%p 딱 맞는 것은 넣는다", () => {
+    const moves = majorMoves([
+      { rceptNo: "1", ratioChange: 0.99 },
+      { rceptNo: "2", ratioChange: 1 },
+      { rceptNo: "3", ratioChange: 1.53 },
+    ]);
+
+    expect(moves.map((move) => move.rceptNo)).toEqual(["3", "2"]);
+  });
+
+  it("크게 바뀐 순서로 돌려주고, 같은 크기면 공시 번호가 큰 것이 먼저다", () => {
+    const moves = majorMoves([
+      { rceptNo: "20261223000001", ratioChange: 3.19 },
+      { rceptNo: "20261223000002", ratioChange: 11.24 },
+      { rceptNo: "20261223000003", ratioChange: 3.19 },
+    ]);
+
+    expect(moves.map((move) => move.rceptNo)).toEqual([
+      "20261223000002",
+      "20261223000003",
+      "20261223000001",
+    ]);
+  });
+
+  it("받은 배열의 순서는 바꾸지 않는다", () => {
+    const input = [
+      { rceptNo: "1", ratioChange: 1 },
+      { rceptNo: "2", ratioChange: 5 },
+    ];
+
+    majorMoves(input);
+
+    expect(input.map((move) => move.rceptNo)).toEqual(["1", "2"]);
   });
 });

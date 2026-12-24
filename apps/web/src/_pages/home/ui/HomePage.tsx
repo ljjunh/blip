@@ -1,6 +1,14 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Navigator, SearchFieldPlaceholder } from "@blip/ui";
 import { SEARCH_PLACEHOLDER } from "@/entities/company";
+import {
+  getLatestMoves,
+  LATEST_MOVES_LABEL,
+  LatestMovesCard,
+  LatestMovesCardSkeleton,
+} from "@/entities/move";
+import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 export function HomePage() {
   return (
@@ -10,7 +18,21 @@ export function HomePage() {
         <Link href="/search" className="block">
           <SearchFieldPlaceholder>{SEARCH_PLACEHOLDER}</SearchFieldPlaceholder>
         </Link>
+        <CardErrorBoundary eyebrow={LATEST_MOVES_LABEL}>
+          <Suspense fallback={<LatestMovesCardSkeleton />}>
+            <LatestMovesSection />
+          </Suspense>
+        </CardErrorBoundary>
       </main>
     </>
   );
+}
+
+async function LatestMovesSection() {
+  const latest = await getLatestMoves();
+  // 수집된 공시가 아직 하나도 없을 때
+  if (!latest) {
+    return null;
+  }
+  return <LatestMovesCard {...latest} />;
 }

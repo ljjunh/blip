@@ -9,7 +9,7 @@ export { parseFinancials } from "./financial";
 export type { Financial, RawFinancialRow } from "./financial";
 export { isMarket, parseMarket } from "./market";
 export type { Market } from "./market";
-export { recentMoves } from "./move";
+export { majorMoves, recentMoves } from "./move";
 export type { Move, MoveKind } from "./move";
 export { parseOwnershipFiling } from "./ownership-filing";
 export { profitChange } from "./profit-change";
