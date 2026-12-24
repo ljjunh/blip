@@ -126,6 +126,6 @@ export function formatDay(receivedOn: string): string {
 }
 
 // "2026-10-02" → "10월 2일 공시"
-function formatFiledOn(receivedOn: string): string {
+export function formatFiledOn(receivedOn: string): string {
   return `${formatDay(receivedOn)} 공시`;
 }

@@ -1,11 +1,14 @@
+export { getFiling } from "./action/get-filing";
 export { getFilings } from "./action/get-filings";
 export { getLatestMoves } from "./action/get-latest-moves";
 export { getMoves } from "./action/get-moves";
+export { filingsTitle } from "./model/filing-text";
 export { LATEST_MOVES_LABEL, MOVE_QUESTION } from "./model/question";
+export { FilingDetail } from "./ui/FilingDetail";
+export { FilingDetailSkeleton } from "./ui/FilingDetailSkeleton";
+export { FilingList } from "./ui/FilingList";
+export { FilingListSkeleton } from "./ui/FilingListSkeleton";
 export { LatestMovesCard } from "./ui/LatestMovesCard";
 export { LatestMovesCardSkeleton } from "./ui/LatestMovesCardSkeleton";
 export { MoveCard } from "./ui/MoveCard";
 export { MoveCardSkeleton } from "./ui/MoveCardSkeleton";
-export { filingsTitle } from "./model/filing-text";
-export { FilingList } from "./ui/FilingList";
-export { FilingListSkeleton } from "./ui/FilingListSkeleton";

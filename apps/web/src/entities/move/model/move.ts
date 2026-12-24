@@ -1,6 +1,12 @@
-import type { Move } from "@blip/domain";
+import type { FilingDetail, Move } from "@blip/domain";
 
-export type { FilingEntry, InvestorGroup, Move, MoveKind } from "@blip/domain";
+export type {
+  FilingDetail,
+  FilingEntry,
+  InvestorGroup,
+  Move,
+  MoveKind,
+} from "@blip/domain";
 
 // 어느 회사에서 일어난 움직임인지까지 아는 것
 export type CompanyMove = Move & {
@@ -12,4 +18,10 @@ export type CompanyMove = Move & {
 export type LatestMoves = {
   receivedOn: string;
   moves: CompanyMove[];
+};
+
+// 어느 회사의 공시인지까지 아는 자세한 내용
+export type CompanyFiling = FilingDetail & {
+  companyName: string;
+  stockCode: string;
 };

@@ -4,6 +4,7 @@ export { Button, buttonClass } from "./Button";
 export { Card } from "./Card";
 export { CardSkeleton } from "./CardSkeleton";
 export { DataRow } from "./DataRow";
+export { TONE_CLASS } from "./tone";
 export type { Tone } from "./tone";
 export { DataRowSkeleton } from "./DataRowSkeleton";
 export { FilterChip } from "./FilterChip";
