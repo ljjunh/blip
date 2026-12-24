@@ -6,6 +6,8 @@ type MoveFiling = Pick<
   "rceptNo" | "reporterName" | "receivedOn" | "ratio" | "ratioChange"
 >;
 
+type HistoryFiling = MoveFiling & Pick<OwnershipFiling, "reportType">;
+
 // 새로 들어옴, 늘림, 줄임, 5% 아래로 내려감
 export type MoveKind = "entered" | "increased" | "decreased" | "exited";
 
@@ -19,11 +21,42 @@ export type Move = {
   ratio: number;
 };
 
+// 공시 한 건에서 지분이 어떻게 됐는가. 움직임 네 가지에 "그대로"를 더한 것
+export type FilingKind = MoveKind | "unchanged";
+
+// 공시를 낸 쪽. 약식 보고(단순 투자)는 기관·외국인, 일반 보고(경영 참여)는 오너 쪽
+export type InvestorGroup = "institution" | "owner";
+
+// 공시 기록의 한 줄
+export type FilingEntry = Omit<Move, "kind"> & {
+  kind: FilingKind;
+  group: InvestorGroup;
+};
+
 function moveKind(ratio: number, ratioChange: number): MoveKind {
   if (ratioChange > 0) {
     return ratioChange === ratio ? "entered" : "increased";
   }
   return ratio < REPORT_MIN_RATIO ? "exited" : "decreased";
+}
+
+// 최근 순서. 같은 날이면 공시 번호가 큰 것(나중에 올라온 것)이 먼저
+function byRecent(a: MoveFiling, b: MoveFiling): number {
+  return (
+    b.receivedOn.localeCompare(a.receivedOn) ||
+    b.rceptNo.localeCompare(a.rceptNo)
+  );
+}
+
+// 종류를 뺀 나머지. 바뀐 크기는 방향과 상관없이 양수로 둔다
+function entryBase(filing: MoveFiling) {
+  return {
+    rceptNo: filing.rceptNo,
+    name: filing.reporterName,
+    receivedOn: filing.receivedOn,
+    ratioChange: Math.abs(filing.ratioChange),
+    ratio: filing.ratio,
+  };
 }
 
 /*
@@ -33,19 +66,23 @@ function moveKind(ratio: number, ratioChange: number): MoveKind {
 export function recentMoves(filings: MoveFiling[], since: string): Move[] {
   return filings
     .filter((filing) => filing.receivedOn >= since && filing.ratioChange !== 0)
-    .sort(
-      (a, b) =>
-        b.receivedOn.localeCompare(a.receivedOn) ||
-        b.rceptNo.localeCompare(a.rceptNo)
-    )
+    .sort(byRecent)
     .map((filing) => ({
-      rceptNo: filing.rceptNo,
-      name: filing.reporterName,
-      receivedOn: filing.receivedOn,
+      ...entryBase(filing),
       kind: moveKind(filing.ratio, filing.ratioChange),
-      ratioChange: Math.abs(filing.ratioChange),
-      ratio: filing.ratio,
     }));
+}
+
+// 공시 기록 전체를 최근 순서로 돌려준다. 비율이 그대로인 공시도 넣는다
+export function filingHistory(filings: HistoryFiling[]): FilingEntry[] {
+  return [...filings].sort(byRecent).map((filing) => ({
+    ...entryBase(filing),
+    kind:
+      filing.ratioChange === 0
+        ? "unchanged"
+        : moveKind(filing.ratio, filing.ratioChange),
+    group: filing.reportType === "약식" ? "institution" : "owner",
+  }));
 }
 
 // 대량보유자가 변동을 새로 보고해야 하는 지분 변화(%p)

@@ -34,7 +34,9 @@ export async function upsertOwnershipFilings(
 export async function listOwnershipFilings(db: DbClient, corpCode: string) {
   const { data, error } = await db
     .from("ownership_filings")
-    .select("rcept_no, reporter_name, received_on, ratio, ratio_change")
+    .select(
+      "rcept_no, reporter_name, received_on, report_type, ratio, ratio_change"
+    )
     .eq("corp_code", corpCode)
     .order("received_on", { ascending: false });
   if (error) {

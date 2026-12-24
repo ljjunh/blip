@@ -9,9 +9,15 @@ export { parseFinancials } from "./financial";
 export type { Financial, RawFinancialRow } from "./financial";
 export { isMarket, parseMarket } from "./market";
 export type { Market } from "./market";
-export { majorMoves, recentMoves } from "./move";
-export type { Move, MoveKind } from "./move";
-export { parseOwnershipFiling } from "./ownership-filing";
+export { filingHistory, majorMoves, recentMoves } from "./move";
+export type {
+  FilingEntry,
+  FilingKind,
+  InvestorGroup,
+  Move,
+  MoveKind,
+} from "./move";
+export { isReportType, parseOwnershipFiling } from "./ownership-filing";
 export { profitChange } from "./profit-change";
 export type { ProfitChange } from "./profit-change";
 export type {

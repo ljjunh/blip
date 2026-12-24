@@ -35,8 +35,13 @@ export type OwnershipFiling = {
   reason: string | null;
 };
 
+// DB에서 읽은 문자열이 보고 종류인지 확인
+export function isReportType(value: string): value is ReportType {
+  return value === "일반" || value === "약식";
+}
+
 function parseReportType(value: string): ReportType {
-  if (value === "일반" || value === "약식") {
+  if (isReportType(value)) {
     return value;
   }
   throw new Error(`모르는 보고 종류입니다: ${value}`);

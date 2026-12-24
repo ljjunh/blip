@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { majorMoves, recentMoves } from "./move";
+import { filingHistory, majorMoves, recentMoves } from "./move";
 
 function filing(
   rceptNo: string,
@@ -116,5 +116,61 @@ describe("majorMoves", () => {
     majorMoves(input);
 
     expect(input.map((move) => move.rceptNo)).toEqual(["1", "2"]);
+  });
+});
+
+describe("filingHistory", () => {
+  it("비율이 그대로인 공시도 넣고, 종류를 unchanged로 둔다", () => {
+    const entries = filingHistory([
+      {
+        ...filing("20261007000001", "오너", "2026-10-07", 13.65, 0),
+        reportType: "일반",
+      },
+      {
+        ...filing("20261002000001", "줄인곳", "2026-10-02", 10.86, -1.03),
+        reportType: "약식",
+      },
+    ]);
+
+    expect(entries.map((entry) => [entry.name, entry.kind])).toEqual([
+      ["오너", "unchanged"],
+      ["줄인곳", "decreased"],
+    ]);
+  });
+
+  it("약식 보고는 기관·외국인, 일반 보고는 오너 쪽으로 묶는다", () => {
+    const entries = filingHistory([
+      {
+        ...filing("20261007000001", "오너", "2026-10-07", 13.65, 0),
+        reportType: "일반",
+      },
+      {
+        ...filing("20261002000001", "연기금", "2026-10-02", 10.86, -1.03),
+        reportType: "약식",
+      },
+    ]);
+
+    expect(entries.map((entry) => entry.group)).toEqual([
+      "owner",
+      "institution",
+    ]);
+  });
+
+  it("최근 순서로 돌려주고, 받은 배열의 순서는 바꾸지 않는다", () => {
+    const input = [
+      {
+        ...filing("20260914000001", "가", "2026-09-14", 6, 1),
+        reportType: "약식" as const,
+      },
+      {
+        ...filing("20261002000001", "나", "2026-10-02", 6, 1),
+        reportType: "약식" as const,
+      },
+    ];
+
+    const entries = filingHistory(input);
+
+    expect(entries.map((entry) => entry.name)).toEqual(["나", "가"]);
+    expect(input.map((item) => item.reporterName)).toEqual(["가", "나"]);
   });
 });
