@@ -10,6 +10,8 @@ export function stockCaption({
   return label ? `${stockCode} · ${label}` : stockCode;
 }
 
+export const SEARCH_PLACEHOLDER = "종목 이름이나 코드로 찾기";
+
 export function searchCountLabel(companies: Company[]): string {
   return `종목 ${companies.length}개`;
 }

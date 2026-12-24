@@ -9,7 +9,7 @@ export { DataRowSkeleton } from "./DataRowSkeleton";
 export { FixedBottomCTA } from "./FixedBottomCTA";
 export { ListRow } from "./ListRow";
 export { Navigator } from "./Navigator";
-export { SearchField } from "./SearchField";
+export { SearchField, SearchFieldPlaceholder } from "./SearchField";
 export { SectionHeader } from "./SectionHeader";
 export { Skeleton } from "./Skeleton";
 export { StateMessage } from "./StateMessage";

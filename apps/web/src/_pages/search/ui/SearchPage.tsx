@@ -1,7 +1,11 @@
 import { Suspense } from "react";
 import { Navigator } from "@blip/ui";
 import { BackButton } from "@/shared/ui/BackButton";
-import { CompanySearchResult, searchCompanies } from "@/entities/company";
+import {
+  CompanySearchResult,
+  SEARCH_PLACEHOLDER,
+  searchCompanies,
+} from "@/entities/company";
 import { CompanySearchField } from "@/features/company/index.client";
 
 type SearchPageProps = {
@@ -27,7 +31,10 @@ async function SearchContent({ searchParams }: SearchPageProps) {
 
   return (
     <>
-      <CompanySearchField initialKeyword={keyword} />
+      <CompanySearchField
+        initialKeyword={keyword}
+        placeholder={SEARCH_PLACEHOLDER}
+      />
       {keyword.trim() !== "" && (
         <Suspense fallback={null}>
           <SearchResultSection keyword={keyword} />

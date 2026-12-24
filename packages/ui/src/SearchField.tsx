@@ -8,21 +8,39 @@ type SearchFieldProps = Omit<
   onClear: () => void;
 };
 
+const FIELD_CLASS = "flex items-center gap-2 rounded-lg bg-layered px-4 py-3";
+
+function SearchIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      className="size-5 shrink-0 text-icon-secondary"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    >
+      <circle cx="9" cy="9" r="5.5" />
+      <path d="m13.2 13.2 3.3 3.3" />
+    </svg>
+  );
+}
+
+// 입력창처럼 보이지만 입력은 받지 않는다. 검색 화면으로 가는 링크 안에 넣는다
+export function SearchFieldPlaceholder({ children }: { children: string }) {
+  return (
+    <div className={FIELD_CLASS}>
+      <SearchIcon />
+      <span className="text-t5 text-tertiary">{children}</span>
+    </div>
+  );
+}
+
 export function SearchField({ value, onClear, ...rest }: SearchFieldProps) {
   return (
-    <div className="flex items-center gap-2 rounded-lg bg-layered px-4 py-3">
-      <svg
-        aria-hidden
-        viewBox="0 0 20 20"
-        className="size-5 shrink-0 text-icon-secondary"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      >
-        <circle cx="9" cy="9" r="5.5" />
-        <path d="m13.2 13.2 3.3 3.3" />
-      </svg>
+    <div className={FIELD_CLASS}>
+      <SearchIcon />
       <input
         type="text"
         inputMode="search"
