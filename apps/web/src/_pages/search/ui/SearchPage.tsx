@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { Navigator } from "@blip/ui";
 import { BackButton } from "@/shared/ui/BackButton";
+import { SectionErrorBoundary } from "@/shared/ui/SectionErrorBoundary";
 import {
   CompanySearchResult,
+  CompanySearchResultSkeleton,
   SEARCH_PLACEHOLDER,
   searchCompanies,
 } from "@/entities/company";
@@ -36,9 +38,11 @@ async function SearchContent({ searchParams }: SearchPageProps) {
         placeholder={SEARCH_PLACEHOLDER}
       />
       {keyword.trim() !== "" && (
-        <Suspense fallback={null}>
-          <SearchResultSection keyword={keyword} />
-        </Suspense>
+        <SectionErrorBoundary resetKey={keyword}>
+          <Suspense fallback={<CompanySearchResultSkeleton />}>
+            <SearchResultSection keyword={keyword} />
+          </Suspense>
+        </SectionErrorBoundary>
       )}
     </>
   );
