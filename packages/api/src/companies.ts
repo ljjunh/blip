@@ -70,23 +70,44 @@ const SEARCH_LIMIT = 20;
 // 종목 코드에 쓰이는 글자(숫자와 영문 대문자)로만 된 검색어
 const CODE_LIKE = /^[0-9A-Z]{1,6}$/;
 
-// 이름이나 종목 코드의 앞부분으로 상장 회사를 찾는다
+// 이름이나 종목 코드로 상장 회사를 찾는다. 앞부분이 일치하는 회사가 먼저 나온다
 export async function searchListedCompanies(db: DbClient, keyword: string) {
-  const listed = db
-    .from("companies")
-    .select("corp_code, stock_code, name, market")
-    .in("market", ["KOSPI", "KOSDAQ", "KONEX"]);
+  const listed = () =>
+    db
+      .from("companies")
+      .select("corp_code, stock_code, name, market")
+      .in("market", ["KOSPI", "KOSDAQ", "KONEX"]);
+  // LIKE에서 뜻이 있는 글자(%, _, \)는 글자 그대로 찾도록 막는다
+  const escaped = keyword.replace(/[\\%_]/g, "\\$&");
 
+  // 1. 앞부분이 일치하는 회사
   // 영문자와 숫자뿐이면 종목 코드일 수도, 회사 이름일 수도 있다(SK, LG). 둘 다 찾는다
-  const matched = CODE_LIKE.test(keyword)
-    ? listed.or(`name.ilike.${keyword}%,stock_code.ilike.${keyword}%`)
-    : // LIKE에서 뜻이 있는 글자(%, _, \)는 글자 그대로 찾도록 막는다
-      listed.ilike("name", `${keyword.replace(/[\\%_]/g, "\\$&")}%`);
-
-  const { data, error } = await matched.order("name").limit(SEARCH_LIMIT);
-
-  if (error) {
-    throw new Error(`companies 검색 실패: ${error.message}`);
+  const { data: starts, error: startsError } = await (CODE_LIKE.test(keyword)
+    ? listed().or(`name.ilike.${keyword}%,stock_code.ilike.${keyword}%`)
+    : listed().ilike("name", `${escaped}%`)
+  )
+    .order("name")
+    .limit(SEARCH_LIMIT);
+  if (startsError) {
+    throw new Error(`companies 검색 실패: ${startsError.message}`);
   }
-  return data;
+  if (starts.length >= SEARCH_LIMIT) {
+    return starts;
+  }
+
+  // 2. 자리가 남으면 이름 중간에 들어 있는 회사로 채운다
+  const { data: contains, error: containsError } = await listed()
+    .ilike("name", `%${escaped}%`)
+    .not("name", "ilike", `${escaped}%`)
+    .order("name")
+    .limit(SEARCH_LIMIT - starts.length);
+  if (containsError) {
+    throw new Error(`companies 검색 실패: ${containsError.message}`);
+  }
+
+  const found = new Set(starts.map((company) => company.corp_code));
+  return [
+    ...starts,
+    ...contains.filter((company) => !found.has(company.corp_code)),
+  ];
 }

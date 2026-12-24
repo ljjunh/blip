@@ -21,4 +21,4 @@ export function searchEmptyTitle(keyword: string): string {
 }
 
 export const SEARCH_EMPTY_DESCRIPTION =
-  "이름의 앞 두 글자나 종목코드 6자리로\n다시 찾아볼 수 있어요.";
+  "이름의 일부나 종목코드 6자리로\n다시 찾아볼 수 있어요.";
