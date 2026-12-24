@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Navigator } from "@blip/ui";
-import { BackButton } from "@/shared/ui/BackButton";
+import { BackButton } from "./BackButton";
 
-export function StockLayout({ children }: { children: ReactNode }) {
+export function BackLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Navigator leading={<BackButton />} />

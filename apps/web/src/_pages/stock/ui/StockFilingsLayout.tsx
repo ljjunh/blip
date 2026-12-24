@@ -5,12 +5,15 @@ import { getCompany } from "@/entities/company";
 import { filingsTitle } from "@/entities/move";
 import { BackButton } from "@/shared/ui/BackButton";
 
-type FilingsLayoutProps = {
+type StockFilingsLayoutProps = {
   children: ReactNode;
   params: Promise<{ stockCode: string }>;
 };
 
-export function FilingsLayout({ children, params }: FilingsLayoutProps) {
+export function StockFilingsLayout({
+  children,
+  params,
+}: StockFilingsLayoutProps) {
   return (
     <>
       <Suspense fallback={<Navigator leading={<BackButton />} />}>
@@ -24,7 +27,7 @@ export function FilingsLayout({ children, params }: FilingsLayoutProps) {
 // 회사 이름을 알아야 제목을 쓸 수 있다. 없는 종목이면 제목 없이 뒤로 가기만 둔다
 async function FilingsNavigator({
   params,
-}: Pick<FilingsLayoutProps, "params">) {
+}: Pick<StockFilingsLayoutProps, "params">) {
   const { stockCode } = await params;
   const company = await getCompany(stockCode);
 

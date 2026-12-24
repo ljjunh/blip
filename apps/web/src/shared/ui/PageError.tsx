@@ -2,12 +2,12 @@
 
 import { Button, StateMessage } from "@blip/ui";
 
-type StockErrorProps = {
+type PageErrorProps = {
   error: unknown;
   retry: () => void;
 };
 
-export function StockError({ retry }: StockErrorProps) {
+export function PageError({ retry }: PageErrorProps) {
   return (
     <main className="mx-auto flex max-w-140 flex-col items-center gap-2 px-4 pt-2 pb-6">
       <StateMessage

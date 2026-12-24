@@ -1,1 +1,1 @@
-export { StockLayout as default } from "@/_pages/stock";
+export { BackLayout as default } from "@/shared/ui/BackLayout";

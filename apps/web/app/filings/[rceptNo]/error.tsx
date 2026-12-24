@@ -1,3 +1,3 @@
 "use client";
 
-export { StockError as default } from "@/_pages/stock/index.client";
+export { PageError as default } from "@/shared/ui/PageError";
