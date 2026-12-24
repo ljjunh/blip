@@ -9,7 +9,7 @@ export function StockNotFound() {
         description={"종목코드를 다시 확인하거나\n이름으로 찾아볼 수 있어요."}
       />
       <Link
-        href="/"
+        href="/search"
         className={buttonClass({ variant: "secondary", display: "inline" })}
       >
         종목 찾기
