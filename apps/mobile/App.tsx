@@ -52,6 +52,7 @@ export default function App() {
             canGoBack.current = state.canGoBack;
           }}
           allowsBackForwardNavigationGestures
+          keyboardDisplayRequiresUserAction={false}
         />
       )}
     </View>

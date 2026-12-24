@@ -12,9 +12,13 @@ type CompanySearchFieldProps = {
   initialKeyword: string;
 };
 
-export function CompanySearchField({
-  initialKeyword,
-}: CompanySearchFieldProps) {
+// 새로 들어오면 입력창을 비우고, 뒤로 가기로 돌아오면 그대로 둔다
+export function CompanySearchField(props: CompanySearchFieldProps) {
+  const { bfcacheId } = useRouter();
+  return <SearchForm key={bfcacheId} {...props} />;
+}
+
+function SearchForm({ initialKeyword }: CompanySearchFieldProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [keyword, setKeyword] = useState(initialKeyword);
