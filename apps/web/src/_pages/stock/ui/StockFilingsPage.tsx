@@ -1,24 +1,13 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getCompany } from "@/entities/company";
-import { FilingList, FilingListSkeleton, getFilings } from "@/entities/move";
+import { FilingList, getFilings } from "@/entities/move";
 
 type StockFilingsPageProps = {
   params: Promise<{ stockCode: string }>;
   searchParams: Promise<{ by?: string | string[] }>;
 };
 
-export function StockFilingsPage(props: StockFilingsPageProps) {
-  return (
-    <main className="mx-auto max-w-140 px-4 pt-2 pb-8">
-      <Suspense fallback={<FilingListSkeleton />}>
-        <FilingsContent {...props} />
-      </Suspense>
-    </main>
-  );
-}
-
-async function FilingsContent({
+export async function StockFilingsPage({
   params,
   searchParams,
 }: StockFilingsPageProps) {
@@ -33,5 +22,9 @@ async function FilingsContent({
     searchParams,
   ]);
 
-  return <FilingList stockCode={company.stockCode} entries={entries} by={by} />;
+  return (
+    <main className="mx-auto max-w-140 px-4 pt-2 pb-8">
+      <FilingList stockCode={company.stockCode} entries={entries} by={by} />
+    </main>
+  );
 }
