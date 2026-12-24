@@ -16,6 +16,7 @@ import {
   getFinancials,
 } from "@/entities/financial";
 import {
+  getFilings,
   getMoves,
   MOVE_QUESTION,
   MoveCard,
@@ -39,6 +40,7 @@ type Financials = ReturnType<typeof getFinancials>;
 type Dividends = ReturnType<typeof getDividends>;
 type Shareholders = ReturnType<typeof getShareholders>;
 type Moves = ReturnType<typeof getMoves>;
+type Filings = ReturnType<typeof getFilings>;
 
 export async function StockPage({ params }: StockPageProps) {
   const { stockCode } = await params;
@@ -52,6 +54,7 @@ export async function StockPage({ params }: StockPageProps) {
   const dividends = getDividends(company.corpCode);
   const shareholders = getShareholders(company.corpCode);
   const moves = getMoves(company.corpCode);
+  const filings = getFilings(company.corpCode);
 
   return (
     <>
@@ -74,7 +77,11 @@ export async function StockPage({ params }: StockPageProps) {
         </CardErrorBoundary>
         <CardErrorBoundary eyebrow={MOVE_QUESTION}>
           <Suspense fallback={<MoveCardSkeleton />}>
-            <MoveSection moves={moves} />
+            <MoveSection
+              stockCode={company.stockCode}
+              moves={moves}
+              filings={filings}
+            />
           </Suspense>
         </CardErrorBoundary>
         <CardErrorBoundary eyebrow={DIVIDEND_QUESTION}>
@@ -105,8 +112,23 @@ async function ShareholderSection({
   return <ShareholderCard shareholders={await shareholders} />;
 }
 
-async function MoveSection({ moves }: { moves: Moves }) {
-  return <MoveCard moves={await moves} />;
+async function MoveSection({
+  stockCode,
+  moves,
+  filings,
+}: {
+  stockCode: string;
+  moves: Moves;
+  filings: Filings;
+}) {
+  const [moveList, filingList] = await Promise.all([moves, filings]);
+  return (
+    <MoveCard
+      stockCode={stockCode}
+      moves={moveList}
+      filingCount={filingList.length}
+    />
+  );
 }
 
 async function DividendSection({
