@@ -9,8 +9,14 @@ export { parseFinancials } from "./financial";
 export type { Financial, RawFinancialRow } from "./financial";
 export { isMarket, parseMarket } from "./market";
 export type { Market } from "./market";
-export { filingHistory, majorMoves, recentMoves } from "./move";
+export {
+  filingDetail,
+  filingHistory,
+  majorMoves,
+  recentMoves,
+} from "./move";
 export type {
+  FilingDetail,
   FilingEntry,
   FilingKind,
   InvestorGroup,

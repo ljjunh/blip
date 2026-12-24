@@ -8,6 +8,9 @@ type MoveFiling = Pick<
 
 type HistoryFiling = MoveFiling & Pick<OwnershipFiling, "reportType">;
 
+type DetailFiling = HistoryFiling &
+  Pick<OwnershipFiling, "shares" | "sharesChange" | "reason">;
+
 // 새로 들어옴, 늘림, 줄임, 5% 아래로 내려감
 export type MoveKind = "entered" | "increased" | "decreased" | "exited";
 
@@ -31,6 +34,16 @@ export type InvestorGroup = "institution" | "owner";
 export type FilingEntry = Omit<Move, "kind"> & {
   kind: FilingKind;
   group: InvestorGroup;
+};
+
+// 공시 한 건의 자세한 내용
+export type FilingDetail = FilingEntry & {
+  // 이 공시 바로 전의 지분(%). 새로 들어온 경우는 0
+  previousRatio: number;
+  shares: number;
+  // 주식 수가 늘었으면 양수, 줄었으면 음수
+  sharesChange: number;
+  reason: string | null;
 };
 
 function moveKind(ratio: number, ratioChange: number): MoveKind {
@@ -75,14 +88,30 @@ export function recentMoves(filings: MoveFiling[], since: string): Move[] {
 
 // 공시 기록 전체를 최근 순서로 돌려준다. 비율이 그대로인 공시도 넣는다
 export function filingHistory(filings: HistoryFiling[]): FilingEntry[] {
-  return [...filings].sort(byRecent).map((filing) => ({
+  return [...filings].sort(byRecent).map(toEntry);
+}
+
+function toEntry(filing: HistoryFiling): FilingEntry {
+  return {
     ...entryBase(filing),
     kind:
       filing.ratioChange === 0
         ? "unchanged"
         : moveKind(filing.ratio, filing.ratioChange),
     group: filing.reportType === "약식" ? "institution" : "owner",
-  }));
+  };
+}
+
+// 공시 한 건을 자세한 내용으로 바꾼다
+export function filingDetail(filing: DetailFiling): FilingDetail {
+  return {
+    ...toEntry(filing),
+    // 소수 계산의 오차(10.86 + 1.03 = 11.889999…)를 없앤다
+    previousRatio: Math.round((filing.ratio - filing.ratioChange) * 100) / 100,
+    shares: filing.shares,
+    sharesChange: filing.sharesChange,
+    reason: filing.reason,
+  };
 }
 
 // 대량보유자가 변동을 새로 보고해야 하는 지분 변화(%p)

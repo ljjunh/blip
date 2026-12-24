@@ -17,3 +17,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const External: Story = {
+  args: {
+    children: "금융감독원에서 공시 원문 보기",
+    description: "Blip 밖의 화면이 열려요",
+    external: true,
+  },
+};

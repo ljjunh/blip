@@ -10,6 +10,7 @@ export { ensureDevice } from "./devices";
 export { listRecentDividends, upsertDividends } from "./dividends";
 export { listRecentFinancials, upsertFinancials } from "./financials";
 export {
+  getOwnershipFiling,
   listLatestDayOwnershipFilings,
   listOwnershipFilings,
   upsertOwnershipFilings,

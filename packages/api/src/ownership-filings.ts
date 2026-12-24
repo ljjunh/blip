@@ -73,3 +73,18 @@ export async function listLatestDayOwnershipFilings(db: DbClient) {
   }
   return { receivedOn: latest.received_on, filings: data };
 }
+
+// 공시 번호로 대량보유 공시 한 건을 회사와 함께 가져온다. 없으면 null
+export async function getOwnershipFiling(db: DbClient, rceptNo: string) {
+  const { data, error } = await db
+    .from("ownership_filings")
+    .select(
+      "rcept_no, reporter_name, received_on, report_type, shares, shares_change, ratio, ratio_change, reason, companies!inner(name, stock_code)"
+    )
+    .eq("rcept_no", rceptNo)
+    .maybeSingle();
+  if (error) {
+    throw new Error(`ownership_filings 조회 실패: ${error.message}`);
+  }
+  return data;
+}

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { filingHistory, majorMoves, recentMoves } from "./move";
+import {
+  filingDetail,
+  filingHistory,
+  majorMoves,
+  recentMoves,
+} from "./move";
 
 function filing(
   rceptNo: string,
@@ -172,5 +177,45 @@ describe("filingHistory", () => {
 
     expect(entries.map((entry) => entry.name)).toEqual(["나", "가"]);
     expect(input.map((item) => item.reporterName)).toEqual(["가", "나"]);
+  });
+});
+
+describe("filingDetail", () => {
+  const base = {
+    ...filing("20261002000001", "연기금", "2026-10-02", 10.86, -1.03),
+    reportType: "약식" as const,
+    shares: 1172771,
+    sharesChange: -178657,
+    reason: "단순추가취득/처분",
+  };
+
+  it("바로 전의 지분을 소수 오차 없이 돌려준다", () => {
+    expect(filingDetail(base).previousRatio).toBe(11.89);
+  });
+
+  it("종류와 묶음은 공시 기록과 같은 규칙으로 가린다", () => {
+    const detail = filingDetail(base);
+
+    expect([detail.kind, detail.group, detail.ratioChange]).toEqual([
+      "decreased",
+      "institution",
+      1.03,
+    ]);
+  });
+
+  it("새로 들어온 경우 바로 전의 지분은 0이다", () => {
+    const detail = filingDetail({ ...base, ratio: 5.33, ratioChange: 5.33 });
+
+    expect([detail.kind, detail.previousRatio]).toEqual(["entered", 0]);
+  });
+
+  it("주식 수와 사유는 받은 그대로 둔다", () => {
+    const detail = filingDetail(base);
+
+    expect([detail.shares, detail.sharesChange, detail.reason]).toEqual([
+      1172771,
+      -178657,
+      "단순추가취득/처분",
+    ]);
   });
 });
