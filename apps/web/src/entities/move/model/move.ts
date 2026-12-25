@@ -1,4 +1,4 @@
-import type { FilingDetail, Move } from "@blip/domain";
+import type { FilingDetail, FilingEntry, Move } from "@blip/domain";
 
 export type {
   FilingDetail,
@@ -24,4 +24,11 @@ export type LatestMoves = {
 export type CompanyFiling = FilingDetail & {
   companyName: string;
   stockCode: string;
+};
+
+// 회사와 그 회사의 가장 최근 공시. 공시가 없으면 null
+export type CompanyLatestFiling = {
+  stockCode: string;
+  companyName: string;
+  latest: FilingEntry | null;
 };

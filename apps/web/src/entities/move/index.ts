@@ -8,6 +8,8 @@ export { FilingDetail } from "./ui/FilingDetail";
 export { FilingDetailSkeleton } from "./ui/FilingDetailSkeleton";
 export { FilingList } from "./ui/FilingList";
 export { FilingListSkeleton } from "./ui/FilingListSkeleton";
+export { LatestFilingList } from "./ui/LatestFilingList";
+export { LatestFilingListSkeleton } from "./ui/LatestFilingListSkeleton";
 export { LatestMovesCard } from "./ui/LatestMovesCard";
 export { LatestMovesCardSkeleton } from "./ui/LatestMovesCardSkeleton";
 export { MoveCard } from "./ui/MoveCard";
