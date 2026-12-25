@@ -10,3 +10,28 @@ export async function ensureDevice(db: DbClient, id: string): Promise<void> {
     throw new Error(`devices upsert 실패: ${error.message}`);
   }
 }
+
+// 기기에 push token을 붙인다. 같은 token이 다른 기기 row에 있으면 거기서는 지운다
+export async function registerPushToken(
+  db: DbClient,
+  deviceId: string,
+  pushToken: string
+): Promise<void> {
+  // cookie가 사라져 기기 id가 새로 만들어진 경우. 옛 row에 token이 남아 있으면 알림이 두 번 간다
+  const { error: clearError } = await db
+    .from("devices")
+    .update({ push_token: null })
+    .eq("push_token", pushToken)
+    .neq("id", deviceId);
+  if (clearError) {
+    throw new Error(`devices push token 정리 실패: ${clearError.message}`);
+  }
+
+  const { error } = await db
+    .from("devices")
+    .update({ push_token: pushToken })
+    .eq("id", deviceId);
+  if (error) {
+    throw new Error(`devices push token 저장 실패: ${error.message}`);
+  }
+}

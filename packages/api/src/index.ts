@@ -6,7 +6,7 @@ export {
   searchListedCompanies,
   upsertCompanies,
 } from "./companies";
-export { ensureDevice } from "./devices";
+export { ensureDevice, registerPushToken } from "./devices";
 export { listRecentDividends, upsertDividends } from "./dividends";
 export { listRecentFinancials, upsertFinancials } from "./financials";
 export {
