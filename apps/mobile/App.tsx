@@ -3,8 +3,10 @@ import * as WebBrowser from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
 import { BackHandler, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
-import { handleMessage, toInjectedScript } from "./src/bridge";
+import type { NativeToWebMessage } from "@blip/bridge";
+import { createEvent, handleMessage, toInjectedScript } from "./src/bridge";
 import { ErrorScreen } from "./src/ErrorScreen";
+import { onNotificationTap } from "./src/notifications";
 import { color } from "./src/theme";
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
@@ -17,6 +19,30 @@ export default function App() {
   const [failed, setFailed] = useState(false);
   const webViewRef = useRef<WebView<object>>(null);
   const canGoBack = useRef(false);
+  // 웹이 "들을 준비가 됐다"고 알렸는지
+  const webReady = useRef(false);
+  // 웹이 준비되기 전에 눌린 알림의 화면. 준비되면 보낸다
+  const pendingEvent = useRef<NativeToWebMessage | null>(null);
+
+  function sendToWeb(message: NativeToWebMessage) {
+    webViewRef.current?.injectJavaScript(toInjectedScript(message));
+  }
+
+  // 사용자가 알림을 누르면 웹에 그 화면으로 가라고 알린다
+  useEffect(() => {
+    return onNotificationTap((path) => {
+      const event = createEvent("navigate", { path });
+      if (!event) {
+        return;
+      }
+      if (webReady.current) {
+        sendToWeb(event);
+      } else {
+        // 앱이 알림으로 막 켜진 경우. 웹이 아직 듣지 못한다
+        pendingEvent.current = event;
+      }
+    });
+  }, []);
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener(
@@ -53,7 +79,11 @@ export default function App() {
           ref={webViewRef}
           source={{ uri: WEB_URL }}
           style={styles.screen}
-          onError={() => setFailed(true)}
+          onError={() => {
+            // 웹뷰를 다시 띄우면 웹이 준비됐다고 다시 알려 줄 때까지 기다린다
+            webReady.current = false;
+            setFailed(true);
+          }}
           onNavigationStateChange={(state) => {
             canGoBack.current = state.canGoBack;
           }}
@@ -72,11 +102,16 @@ export default function App() {
             if (!isBlipUrl(event.nativeEvent.url)) {
               return;
             }
-            void handleMessage(event.nativeEvent.data).then((response) => {
+            void handleMessage(event.nativeEvent.data, () => {
+              webReady.current = true;
+              // 기다리던 것이 있으면 이제 보낸다
+              if (pendingEvent.current) {
+                sendToWeb(pendingEvent.current);
+                pendingEvent.current = null;
+              }
+            }).then((response) => {
               if (response) {
-                webViewRef.current?.injectJavaScript(
-                  toInjectedScript(response)
-                );
+                sendToWeb(response);
               }
             });
           }}

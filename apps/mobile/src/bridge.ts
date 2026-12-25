@@ -1,6 +1,12 @@
-import { isRequestName, parseWebToNativeMessage } from "@blip/bridge";
+import {
+  isEventPayload,
+  isRequestName,
+  parseWebToNativeMessage,
+} from "@blip/bridge";
 import type {
+  BridgeEventName,
   BridgeRequestName,
+  EventPayload,
   NativeToWebMessage,
   RequestPayload,
   RequestResult,
@@ -29,11 +35,18 @@ const handlers: {
   "notification.request": requestNotificationPermission,
 };
 
+// 웹이 보낸 글자를 처리하고 돌려줄 답을 만든다. 답할 것이 없으면 null.
+// 웹이 "들을 준비가 됐다"고 알린 경우에는 onReady를 부른다
 export async function handleMessage(
-  raw: string
+  raw: string,
+  onReady: () => void
 ): Promise<NativeToWebMessage | null> {
   const message = parseWebToNativeMessage(raw);
-  if (!message || message.kind !== "request") {
+  if (!message) {
+    return null;
+  }
+  if (message.kind === "ready") {
+    onReady();
     return null;
   }
 
@@ -53,4 +66,12 @@ export async function handleMessage(
 export function toInjectedScript(message: NativeToWebMessage): string {
   const data = JSON.stringify(JSON.stringify(message));
   return `window.dispatchEvent(new MessageEvent("message", { data: ${data} })); true;`;
+}
+
+// 웹에 먼저 알릴 메시지를 만든다. 약속한 모양이 아니면 null
+export function createEvent<N extends BridgeEventName>(
+  name: N,
+  payload: EventPayload<N>
+): NativeToWebMessage | null {
+  return isEventPayload(name, payload) ? { kind: "event", name, payload } : null;
 }

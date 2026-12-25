@@ -64,3 +64,37 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
   }
   return toPermission(await Notifications.requestPermissionsAsync());
 }
+
+/*
+ * 사용자가 알림을 누르면 그 알림에 담긴 경로를 알려 준다.
+ * 앱이 꺼져 있다가 알림으로 켜진 경우도 알려 준다. 돌려주는 함수를 부르면 그만 듣는다.
+ */
+export function onNotificationTap(handler: (path: string) => void): () => void {
+  // 켜질 때 한 번, listener로 또 한 번 같은 알림이 올 수 있다
+  let handledId: string | null = null;
+
+  function deliver(response: Notifications.NotificationResponse) {
+    const { identifier, content } = response.notification.request;
+    if (identifier === handledId) {
+      return;
+    }
+    handledId = identifier;
+
+    // 알림에 담긴 값은 바깥에서 온 것이라 모양을 확인한다
+    const path: unknown = content.data?.path;
+    if (typeof path === "string") {
+      handler(path);
+    }
+  }
+
+  // 앱이 꺼져 있다가 알림으로 켜진 경우. 이미 눌린 알림이 남아 있다
+  const last = Notifications.getLastNotificationResponse();
+  if (last) {
+    deliver(last);
+    Notifications.clearLastNotificationResponse();
+  }
+
+  const subscription =
+    Notifications.addNotificationResponseReceivedListener(deliver);
+  return () => subscription.remove();
+}
