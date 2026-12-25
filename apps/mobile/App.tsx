@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { BackHandler, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
 import type { NativeToWebMessage } from "@blip/bridge";
-import { createEvent, handleMessage, toInjectedScript } from "./src/bridge";
+import {
+  APP_VERSION,
+  createEvent,
+  handleMessage,
+  toInjectedScript,
+} from "./src/bridge";
 import { ErrorScreen } from "./src/ErrorScreen";
 import { onNotificationTap } from "./src/notifications";
 import { color } from "./src/theme";
@@ -89,6 +94,8 @@ export default function App() {
           }}
           allowsBackForwardNavigationGestures
           keyboardDisplayRequiresUserAction={false}
+          // User-Agent 끝에 붙는다. 웹의 서버가 이것을 보고 앱에서 온 요청인지 안다
+          applicationNameForUserAgent={`Blip/${APP_VERSION}`}
           setSupportMultipleWindows={false}
           onShouldStartLoadWithRequest={(request) => {
             if (isBlipUrl(request.url) || !request.url.startsWith("http")) {

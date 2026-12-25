@@ -18,6 +18,9 @@ import {
   requestNotificationPermission,
 } from "./notifications";
 
+// app.json에 적힌 앱 version
+export const APP_VERSION = Constants.expoConfig?.version ?? "0.0.0";
+
 const handlers: {
   [N in BridgeRequestName]: (
     payload: RequestPayload<N>
@@ -25,7 +28,7 @@ const handlers: {
 } = {
   "app.info": () => ({
     platform: Platform.OS === "ios" ? "ios" : "android",
-    version: Constants.expoConfig?.version ?? "0.0.0",
+    version: APP_VERSION,
   }),
   "app.openSettings": async () => {
     await Linking.openSettings();
