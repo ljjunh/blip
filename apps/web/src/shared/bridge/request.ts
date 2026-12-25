@@ -13,7 +13,11 @@ declare global {
   }
 }
 
-const TIMEOUT_MS = 5000;
+// 앱이 혼자 답할 수 있는 요청을 기다리는 시간
+const DEFAULT_TIMEOUT_MS = 5000;
+
+// 사용자가 OS의 창을 보고 고를 때까지 기다려야 하는 요청에 쓴다
+export const PROMPT_TIMEOUT_MS = 60_000;
 
 type BridgeFailure = BridgeErrorCode | "unavailable" | "timeout";
 
@@ -70,7 +74,8 @@ export function isInApp(): boolean {
 
 export function request<N extends BridgeRequestName>(
   name: N,
-  payload: RequestPayload<N>
+  payload: RequestPayload<N>,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS
 ): Promise<RequestResult<N>> {
   const native = window.ReactNativeWebView;
   if (!native) {
@@ -85,7 +90,7 @@ export function request<N extends BridgeRequestName>(
     const timer = setTimeout(() => {
       pending.delete(id);
       reject(new BridgeError("timeout"));
-    }, TIMEOUT_MS);
+    }, timeoutMs);
 
     pending.set(id, {
       resolve: (result) => {
