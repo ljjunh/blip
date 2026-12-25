@@ -45,20 +45,49 @@ export async function listOwnershipFilings(db: DbClient, corpCode: string) {
   return data;
 }
 
-// 가장 최근에 공시가 들어온 날의 대량보유 공시를 회사와 함께 가져온다. 공시가 하나도 없으면 null
-export async function listLatestDayOwnershipFilings(db: DbClient) {
-  const { data: latest, error: latestError } = await db
-    .from("ownership_filings")
-    .select("received_on")
+// 대량보유 공시가 들어온 가장 최근 날짜. until(YYYY-MM-DD)을 주면 그날까지에서 찾는다. 없으면 null
+export async function getLatestOwnershipFilingDate(
+  db: DbClient,
+  until?: string
+): Promise<string | null> {
+  let query = db.from("ownership_filings").select("received_on");
+  if (until) {
+    query = query.lte("received_on", until);
+  }
+
+  const { data, error } = await query
     .order("received_on", { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (latestError) {
-    throw new Error(
-      `ownership_filings 최근 날짜 조회 실패: ${latestError.message}`
-    );
+  if (error) {
+    throw new Error(`ownership_filings 최근 날짜 조회 실패: ${error.message}`);
   }
-  if (!latest) {
+  return data?.received_on ?? null;
+}
+
+// from부터 to까지(둘 다 포함) 들어온 대량보유 공시를 회사와 함께 가져온다
+export async function listOwnershipFilingsBetween(
+  db: DbClient,
+  from: string,
+  to: string
+) {
+  const { data, error } = await db
+    .from("ownership_filings")
+    .select(
+      "rcept_no, reporter_name, received_on, report_type, ratio, ratio_change, companies!inner(name, stock_code)"
+    )
+    .gte("received_on", from)
+    .lte("received_on", to);
+  if (error) {
+    throw new Error(`ownership_filings 조회 실패: ${error.message}`);
+  }
+  return data;
+}
+
+// 가장 최근에 공시가 들어온 날의 대량보유 공시를 회사와 함께 가져온다. 공시가 하나도 없으면 null
+export async function listLatestDayOwnershipFilings(db: DbClient) {
+  const receivedOn = await getLatestOwnershipFilingDate(db);
+  if (!receivedOn) {
     return null;
   }
 
@@ -67,11 +96,11 @@ export async function listLatestDayOwnershipFilings(db: DbClient) {
     .select(
       "rcept_no, reporter_name, received_on, ratio, ratio_change, companies!inner(name, stock_code)"
     )
-    .eq("received_on", latest.received_on);
+    .eq("received_on", receivedOn);
   if (error) {
     throw new Error(`ownership_filings 조회 실패: ${error.message}`);
   }
-  return { receivedOn: latest.received_on, filings: data };
+  return { receivedOn, filings: data };
 }
 
 // 공시 번호로 대량보유 공시 한 건을 회사와 함께 가져온다. 없으면 null
