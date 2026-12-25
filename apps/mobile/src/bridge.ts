@@ -33,7 +33,7 @@ export async function handleMessage(
   raw: string
 ): Promise<NativeToWebMessage | null> {
   const message = parseWebToNativeMessage(raw);
-  if (!message) {
+  if (!message || message.kind !== "request") {
     return null;
   }
 

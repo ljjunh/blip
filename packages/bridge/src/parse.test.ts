@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isRequestName, isRequestResult } from "./guards";
+import {
+  isEventName,
+  isEventPayload,
+  isRequestName,
+  isRequestResult,
+} from "./guards";
 import { parseNativeToWebMessage, parseWebToNativeMessage } from "./parse";
 
 describe("parseWebToNativeMessage", () => {
@@ -9,6 +14,12 @@ describe("parseWebToNativeMessage", () => {
         '{"kind":"request","id":"1","name":"app.info","payload":null}'
       )
     ).toEqual({ kind: "request", id: "1", name: "app.info", payload: null });
+  });
+
+  it("준비됐다는 메시지를 읽는다", () => {
+    expect(parseWebToNativeMessage('{"kind":"ready"}')).toEqual({
+      kind: "ready",
+    });
   });
 
   it("모르는 이름의 요청도 읽는다", () => {
@@ -61,6 +72,28 @@ describe("parseNativeToWebMessage", () => {
     ).toEqual({ kind: "response", id: "1", ok: false, error: "failed" });
   });
 
+  it("event를 읽는다", () => {
+    expect(
+      parseNativeToWebMessage(
+        '{"kind":"event","name":"navigate","payload":{"path":"/filings/1"}}'
+      )
+    ).toEqual({
+      kind: "event",
+      name: "navigate",
+      payload: { path: "/filings/1" },
+    });
+  });
+
+  it("모르는 이름의 event도 읽는다", () => {
+    expect(parseNativeToWebMessage('{"kind":"event","name":"future"}')).toEqual(
+      { kind: "event", name: "future", payload: null }
+    );
+  });
+
+  it("이름이 없는 event는 null", () => {
+    expect(parseNativeToWebMessage('{"kind":"event"}')).toBeNull();
+  });
+
   it("번호가 없거나 ok가 없으면 null", () => {
     expect(parseNativeToWebMessage('{"kind":"response","ok":true}')).toBeNull();
     expect(parseNativeToWebMessage('{"kind":"response","id":"1"}')).toBeNull();
@@ -109,5 +142,34 @@ describe("isRequestResult", () => {
     expect(isRequestResult("notification.status", { status: "unknown" })).toBe(
       false
     );
+  });
+});
+
+describe("isEventName", () => {
+  it("목록에 있는 이름만 통과시킨다", () => {
+    expect(isEventName("navigate")).toBe(true);
+    expect(isEventName("future")).toBe(false);
+    expect(isEventName("toString")).toBe(false);
+  });
+});
+
+describe("isEventPayload", () => {
+  it("navigate는 Blip 안의 경로만 통과시킨다", () => {
+    expect(isEventPayload("navigate", { path: "/filings/1" })).toBe(true);
+    expect(isEventPayload("navigate", { path: "/" })).toBe(true);
+  });
+
+  it("바깥으로 나가는 주소는 통과시키지 않는다", () => {
+    expect(isEventPayload("navigate", { path: "//evil.example" })).toBe(false);
+    expect(isEventPayload("navigate", { path: "https://evil.example" })).toBe(
+      false
+    );
+    expect(isEventPayload("navigate", { path: "filings/1" })).toBe(false);
+  });
+
+  it("경로가 없거나 글자가 아니면 통과시키지 않는다", () => {
+    expect(isEventPayload("navigate", {})).toBe(false);
+    expect(isEventPayload("navigate", { path: 1 })).toBe(false);
+    expect(isEventPayload("navigate", null)).toBe(false);
   });
 });

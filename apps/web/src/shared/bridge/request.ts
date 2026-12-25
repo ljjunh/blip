@@ -52,8 +52,11 @@ function listen() {
       return;
     }
     const message = parseNativeToWebMessage(event.data);
-    const entry = message && pending.get(message.id);
-    if (!message || !entry) {
+    if (!message || message.kind !== "response") {
+      return;
+    }
+    const entry = pending.get(message.id);
+    if (!entry) {
       return;
     }
 

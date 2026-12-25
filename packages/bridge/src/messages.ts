@@ -33,15 +33,27 @@ export type RequestResult<N extends BridgeRequestName> =
 
 export type BridgeErrorCode = "unsupported" | "failed";
 
-// 웹이 앱에 보내는 메시지
-export type WebToNativeMessage = {
-  kind: "request";
-  id: string;
-  name: string;
-  payload: unknown;
+/*
+ * 앱이 웹에 먼저 알리는 일의 목록. 웹이 묻지 않았는데 앱 쪽에서 일이 생겼을 때 쓴다.
+ * 요청과 같이, 있는 항목의 모양은 바꾸지 않고 새 항목을 더하기만 한다.
+ */
+export type BridgeEvents = {
+  // 이 화면으로 가라. 사용자가 알림을 눌렀을 때 보낸다
+  navigate: { path: string };
 };
+
+export type BridgeEventName = keyof BridgeEvents;
+
+export type EventPayload<N extends BridgeEventName> = BridgeEvents[N];
+
+// 웹이 앱에 보내는 메시지
+export type WebToNativeMessage =
+  // 들을 준비가 됐다. 앱은 이것을 받은 뒤에만 event를 보낸다
+  | { kind: "ready" }
+  | { kind: "request"; id: string; name: string; payload: unknown };
 
 // 앱이 웹에 보내는 메시지
 export type NativeToWebMessage =
   | { kind: "response"; id: string; ok: true; result: unknown }
-  | { kind: "response"; id: string; ok: false; error: BridgeErrorCode };
+  | { kind: "response"; id: string; ok: false; error: BridgeErrorCode }
+  | { kind: "event"; name: string; payload: unknown };

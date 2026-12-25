@@ -1,5 +1,7 @@
 import type {
+  BridgeEventName,
   BridgeRequestName,
+  EventPayload,
   NotificationPermission,
   RequestResult,
 } from "./messages";
@@ -42,4 +44,28 @@ export function isRequestResult<N extends BridgeRequestName>(
   value: unknown
 ): value is RequestResult<N> {
   return RESULT_GUARDS[name](value);
+}
+
+// Blip 안의 경로만 통과시킨다. "//다른site"나 "https://…"는 바깥으로 나가는 주소다
+const APP_PATH = /^\/(?!\/)/;
+
+// event마다, 같이 온 값이 약속한 모양인지 확인하는 함수
+const EVENT_GUARDS: {
+  [N in BridgeEventName]: (value: unknown) => value is EventPayload<N>;
+} = {
+  navigate: (value): value is EventPayload<"navigate"> =>
+    isRecord(value) &&
+    typeof value.path === "string" &&
+    APP_PATH.test(value.path),
+};
+
+export function isEventName(value: string): value is BridgeEventName {
+  return Object.hasOwn(EVENT_GUARDS, value);
+}
+
+export function isEventPayload<N extends BridgeEventName>(
+  name: N,
+  value: unknown
+): value is EventPayload<N> {
+  return EVENT_GUARDS[name](value);
 }
