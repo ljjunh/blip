@@ -17,3 +17,4 @@ export { LatestMovesCardSkeleton } from "./ui/LatestMovesCardSkeleton";
 export { MoveCard } from "./ui/MoveCard";
 export { MoveCardSkeleton } from "./ui/MoveCardSkeleton";
 export { MoveDayList } from "./ui/MoveDayList";
+export { MoveDayListSkeleton } from "./ui/MoveDayListSkeleton";

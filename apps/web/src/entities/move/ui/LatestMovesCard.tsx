@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Card, ListRow, SectionHeader } from "@blip/ui";
+import { Card, LinkRow, ListRow, SectionHeader } from "@blip/ui";
 import type { LatestMoves } from "../model/move";
 import {
   LATEST_NOTE,
   latestEyebrow,
   latestHeadline,
+  latestLinkLabel,
   latestRows,
   latestSummary,
 } from "../model/move-text";
@@ -37,6 +38,9 @@ export function LatestMovesCard({ receivedOn, moves }: LatestMoves) {
               </li>
             ))}
           </ul>
+          <Link href="/moves" className="block">
+            <LinkRow>{latestLinkLabel(moves)}</LinkRow>
+          </Link>
         </>
       )}
       <p className={`text-t7 text-tertiary ${rows.length > 0 ? "pt-2" : ""}`}>

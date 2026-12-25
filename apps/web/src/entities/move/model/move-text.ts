@@ -67,6 +67,10 @@ export function latestHeadline(moves: Move[]): string {
     : `큰손 ${moves.length}곳이\n지분을 바꿨어요`;
 }
 
+export function latestLinkLabel(moves: Move[]): string {
+  return `${moves.length}곳 모두 보기`;
+}
+
 // "새로 들어온 곳 4 · 늘린 곳 3 · 줄인 곳 5". 0인 묶음은 뺀다
 export function latestSummary(moves: Move[]): string {
   const count = (...kinds: MoveKind[]) =>
