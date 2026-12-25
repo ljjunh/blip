@@ -117,3 +117,24 @@ export async function getOwnershipFiling(db: DbClient, rceptNo: string) {
   }
   return data;
 }
+
+// since(시각) 이후에 처음 들어온 대량보유 공시 가운데, 접수일이 receivedFrom 이후이고 지분이 바뀐 것을 회사와 함께 가져온다
+export async function listNewOwnershipFilings(
+  db: DbClient,
+  since: string,
+  receivedFrom: string
+) {
+  const { data, error } = await db
+    .from("ownership_filings")
+    .select(
+      "rcept_no, corp_code, reporter_name, received_on, report_type, ratio, ratio_change, companies!inner(name, stock_code)"
+    )
+    // 덮어쓸 때는 created_at이 바뀌지 않는다. 그래서 이번 수집에서 새로 생긴 row만 걸린다
+    .gte("created_at", since)
+    .gte("received_on", receivedFrom)
+    .neq("ratio_change", 0);
+  if (error) {
+    throw new Error(`ownership_filings 새 공시 조회 실패: ${error.message}`);
+  }
+  return data;
+}

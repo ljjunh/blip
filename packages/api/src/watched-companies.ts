@@ -67,3 +67,20 @@ export async function listWatchedCompanies(db: DbClient, deviceId: string) {
   }
   return data;
 }
+
+// 이 회사들 가운데 하나라도 알림을 켰고 push token이 있는 기기를 회사와 짝지어 가져온다
+export async function listPushTargets(db: DbClient, corpCodes: string[]) {
+  if (corpCodes.length === 0) {
+    return [];
+  }
+
+  const { data, error } = await db
+    .from("watched_companies")
+    .select("corp_code, devices!inner(push_token)")
+    .in("corp_code", corpCodes)
+    .not("devices.push_token", "is", null);
+  if (error) {
+    throw new Error(`watched_companies 알림 대상 조회 실패: ${error.message}`);
+  }
+  return data;
+}

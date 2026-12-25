@@ -13,12 +13,14 @@ export {
   getLatestOwnershipFilingDate,
   getOwnershipFiling,
   listLatestDayOwnershipFilings,
+  listNewOwnershipFilings,
   listOwnershipFilings,
   listOwnershipFilingsBetween,
   upsertOwnershipFilings,
 } from "./ownership-filings";
 export {
   isCompanyWatched,
+  listPushTargets,
   listWatchedCompanies,
   unwatchCompany,
   watchCompany,
