@@ -20,7 +20,7 @@ type AlertRequestProps = {
   companyName: string;
 };
 
-// checking: 권한 상태를 확인하는 중, askable: 물어볼 수 있음, blocked: 기기 설정에서만 켤 수 있음
+// checking: 권한 상태를 확인하는 중, askable: 알림을 켤 수 있음, blocked: 기기 설정에서만 켤 수 있음
 type Step = "checking" | "askable" | "blocked";
 
 export function AlertRequest({ stockCode, companyName }: AlertRequestProps) {
@@ -34,41 +34,17 @@ export function AlertRequest({ stockCode, companyName }: AlertRequestProps) {
     else router.replace(`/stocks/${stockCode}`);
   }
 
-  // 허용됐으면 알림을 켜고 화면을 닫는다. 아니면 그 상태에 맞는 안내로 바꾼다
-  async function apply(permission: NotificationPermission) {
-    if (permission.status !== "granted") {
-      setStep(permission.status);
-      return;
-    }
-    await subscribe(stockCode, permission.token);
-    close();
-  }
-
-  function run(ask: () => Promise<NotificationPermission>) {
-    startTransition(async () => {
-      try {
-        await apply(await ask());
-        setFailed(false);
-      } catch {
-        setFailed(true);
-      }
-    });
-  }
-
-  const checkStatus = useEffectEvent(() => {
-    startTransition(async () => {
-      try {
-        await apply(await request("notification.status", null));
-      } catch {
-        // 앱 밖이거나 앱이 답하지 않으면 이 화면에서 할 수 있는 일이 없다
-        close();
-      }
-    });
+  // 권한 상태를 읽어 어느 안내를 보여 줄지만 정한다. 알림을 켜는 일은 버튼을 눌렀을 때만 한다
+  const showStep = useEffectEvent((permission: NotificationPermission) => {
+    setStep(permission.status === "blocked" ? "blocked" : "askable");
   });
+
+  // 앱 밖이거나 앱이 답하지 않으면 이 화면에서 할 수 있는 일이 없다
+  const leave = useEffectEvent(close);
 
   // 들어오자마자 권한 상태를 확인한다
   useEffect(() => {
-    checkStatus();
+    request("notification.status", null).then(showStep, leave);
   }, []);
 
   // 기기 설정에 다녀오면 다시 확인한다
@@ -78,12 +54,38 @@ export function AlertRequest({ stockCode, companyName }: AlertRequestProps) {
     }
     function onVisible() {
       if (document.visibilityState === "visible") {
-        checkStatus();
+        request("notification.status", null).then(showStep, leave);
       }
     }
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [step]);
+
+  // 권한을 얻고, 얻었으면 알림을 켜고 닫는다. 이미 허용돼 있으면 OS의 창 없이 바로 켜진다
+  function enable() {
+    startTransition(async () => {
+      try {
+        const permission = await request(
+          "notification.request",
+          null,
+          PROMPT_TIMEOUT_MS
+        );
+        if (permission.status !== "granted") {
+          setStep(permission.status);
+          return;
+        }
+        await subscribe(stockCode, permission.token);
+        close();
+      } catch {
+        setFailed(true);
+      }
+    });
+  }
+
+  function openSettings() {
+    // 앱이 뒤로 가면 답이 늦게 온다. 기다리지 않는다
+    request("app.openSettings", null).catch(() => setFailed(true));
+  }
 
   if (step === "checking") {
     return null;
@@ -116,7 +118,7 @@ export function AlertRequest({ stockCode, companyName }: AlertRequestProps) {
             steps={[
               "아래 버튼을 눌러 기기 설정을 열어요",
               "'알림 허용'을 켜요",
-              "Blip으로 돌아오면 알림이 켜져요",
+              "Blip으로 돌아와 '알림 받기'를 눌러요",
             ]}
           />
         ) : (
@@ -142,30 +144,9 @@ export function AlertRequest({ stockCode, companyName }: AlertRequestProps) {
             </p>
           )}
           {blocked ? (
-            <Button
-              disabled={pending}
-              onClick={() =>
-                run(async () => {
-                  // 설정에서 이미 켜고 돌아왔으면 설정을 다시 열지 않는다
-                  const permission = await request("notification.status", null);
-                  if (permission.status !== "granted") {
-                    await request("app.openSettings", null);
-                  }
-                  return permission;
-                })
-              }
-            >
-              기기 설정 열기
-            </Button>
+            <Button onClick={openSettings}>기기 설정 열기</Button>
           ) : (
-            <Button
-              disabled={pending}
-              onClick={() =>
-                run(() =>
-                  request("notification.request", null, PROMPT_TIMEOUT_MS)
-                )
-              }
-            >
+            <Button disabled={pending} onClick={enable}>
               알림 받기
             </Button>
           )}

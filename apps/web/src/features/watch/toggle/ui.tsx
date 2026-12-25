@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@blip/ui";
+import { isInApp, request } from "@/shared/bridge/request";
 import { subscribe, unsubscribe } from "./action/watch";
 
 type WatchToggleProps = {
@@ -10,13 +12,31 @@ type WatchToggleProps = {
 };
 
 export function WatchToggle({ stockCode, watching }: WatchToggleProps) {
+  const router = useRouter();
+
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
+
+  // 알림을 켠다. 앱에서는 알림 권한이 있어야 켤 수 있다
+  async function enable() {
+    if (!isInApp()) {
+      await subscribe(stockCode);
+      return;
+    }
+
+    const permission = await request("notification.status", null);
+    if (permission.status === "granted") {
+      await subscribe(stockCode, permission.token);
+      return;
+    }
+    // 권한을 물어야 하거나 기기에서 꺼 둔 경우. 안내 화면에서 이어 간다
+    router.push(`/stocks/${stockCode}/alert`);
+  }
 
   function handleClick() {
     startTransition(async () => {
       try {
-        await (watching ? unsubscribe(stockCode) : subscribe(stockCode));
+        await (watching ? unsubscribe(stockCode) : enable());
         setFailed(false);
       } catch {
         setFailed(true);
