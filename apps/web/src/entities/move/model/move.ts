@@ -32,3 +32,16 @@ export type CompanyLatestFiling = {
   companyName: string;
   latest: FilingEntry | null;
 };
+
+// 어느 회사의 공시인지까지 아는 공시 기록
+export type CompanyFilingEntry = FilingEntry & {
+  companyName: string;
+  stockCode: string;
+};
+
+// 7일치 큰 움직임
+export type WeeklyMoves = {
+  until: string | null;
+  entries: CompanyFilingEntry[];
+  olderUntil: string | null;
+};
