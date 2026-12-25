@@ -17,6 +17,7 @@ export {
 } from "./ownership-filings";
 export {
   isCompanyWatched,
+  listWatchedCompanies,
   unwatchCompany,
   watchCompany,
 } from "./watched-companies";
