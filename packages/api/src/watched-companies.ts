@@ -54,20 +54,13 @@ export async function unwatchCompany(
   }
 }
 
-// 기기가 알림을 켠 회사를 최근에 켠 순서로 가져온다. 회사마다 가장 최근 대량보유 공시 한 건이 붙는다(없으면 빈 배열)
+// 기기가 알림을 켠 회사를 최근에 켠 순서로 가져온다
 export async function listWatchedCompanies(db: DbClient, deviceId: string) {
-  const filings = { referencedTable: "companies.ownership_filings" };
-
   const { data, error } = await db
     .from("watched_companies")
-    .select(
-      "created_at, companies!inner(corp_code, stock_code, name, market, ownership_filings(rcept_no, reporter_name, received_on, report_type, ratio, ratio_change))"
-    )
+    .select("created_at, companies!inner(corp_code, stock_code, name)")
     .eq("device_id", deviceId)
-    .order("created_at", { ascending: false })
-    .order("received_on", { ...filings, ascending: false })
-    .order("rcept_no", { ...filings, ascending: false })
-    .limit(1, filings);
+    .order("created_at", { ascending: false });
 
   if (error) {
     throw new Error(`watched_companies 조회 실패: ${error.message}`);
