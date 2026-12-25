@@ -8,7 +8,8 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.dimplelabs.blip"
+      "bundleIdentifier": "com.dimplelabs.blip",
+      "appleTeamId": "UZJJF78C3T"
     },
     "android": {
       "package": "com.dimplelabs.blip",
