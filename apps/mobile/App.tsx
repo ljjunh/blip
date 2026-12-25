@@ -16,6 +16,25 @@ import { color } from "./src/theme";
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
 
+// 앱이 넣은 script가 "돌아갈 화면이 없다"고 앱에 알릴 때 쓰는 표시. 웹과의 계약(브리지)과는 별개다
+const EXIT_SIGNAL = "blip:exit";
+
+/*
+ * Android의 뒤로 가기 버튼이 눌렸을 때 웹 화면에서 실행할 script.
+ * 돌아갈 화면이 있는지는 웹 화면이 가장 정확히 안다. 웹뷰가 알려 주는 값은 주소만 바꾸는 이동을 놓칠 때가 있다.
+ * 웹 화면이 답할 수 없는 오래된 웹뷰에서는 웹뷰가 알려 준 값(fallback)을 쓴다.
+ */
+function backScript(fallback: boolean): string {
+  return `(function () {
+    var canGoBack = window.navigation ? window.navigation.canGoBack : ${fallback};
+    if (canGoBack) {
+      window.history.back();
+    } else {
+      window.ReactNativeWebView.postMessage(${JSON.stringify(EXIT_SIGNAL)});
+    }
+  })(); true;`;
+}
+
 function isBlipUrl(url: string): boolean {
   return url === WEB_URL || url.startsWith(`${WEB_URL}/`);
 }
@@ -54,11 +73,13 @@ export default function App() {
       "hardwareBackPress",
       () => {
         const webView = webViewRef.current;
-        if (webView && canGoBack.current) {
-          webView.goBack();
-          return true;
+        if (!webView) {
+          // 오류 화면처럼 웹뷰가 없을 때는 기본 동작(앱 닫기)에 맡긴다
+          return false;
         }
-        return false;
+        // 웹 화면에 물어서, 돌아갈 곳이 있으면 돌아가고 없으면 앱을 닫는다
+        webView.injectJavaScript(backScript(canGoBack.current));
+        return true;
       }
     );
     return () => subscription.remove();
@@ -107,6 +128,10 @@ export default function App() {
           }}
           onMessage={(event) => {
             if (!isBlipUrl(event.nativeEvent.url)) {
+              return;
+            }
+            if (event.nativeEvent.data === EXIT_SIGNAL) {
+              BackHandler.exitApp();
               return;
             }
             void handleMessage(event.nativeEvent.data, () => {
