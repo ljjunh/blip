@@ -259,6 +259,9 @@ importers:
       '@blip/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@blip/bridge':
+        specifier: workspace:*
+        version: link:../../packages/bridge
       '@blip/domain':
         specifier: workspace:*
         version: link:../../packages/domain
