@@ -2,22 +2,35 @@
 
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
-import { ensureDevice, unwatchCompany, watchCompany } from "@blip/api";
+import {
+  ensureDevice,
+  registerPushToken,
+  unwatchCompany,
+  watchCompany,
+} from "@blip/api";
 import { getCompany } from "@/entities/company";
 import { db } from "@/shared/api/db";
 import { DEVICE_COOKIE, readDeviceId } from "@/shared/api/device-id";
 
 const STOCK_CODE_PATTERN = /^[0-9A-Z]{6}$/;
+const PUSH_TOKEN_PATTERN = /^Expo(nent)?PushToken\[[\w-]+\]$/;
 
 // 브라우저가 허용하는 cookie 수명의 상한 400일
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 
-// 이 기기에서 회사의 알림을 켠다
-export async function subscribe(stockCode: unknown): Promise<void> {
+// 이 기기에서 회사의 알림을 켠다. 앱에서 부를때는 푸시토큰이 같이 온다
+export async function subscribe(
+  stockCode: unknown,
+  pushToken?: unknown
+): Promise<void> {
   const company = await findCompany(stockCode);
+  const token = parsePushToken(pushToken);
   const deviceId = (await readDeviceId()) ?? crypto.randomUUID();
 
   await ensureDevice(db, deviceId);
+  if (token) {
+    await registerPushToken(db, deviceId, token);
+  }
   await watchCompany(db, deviceId, company.corpCode);
 
   (await cookies()).set(DEVICE_COOKIE, deviceId, {
@@ -50,4 +63,15 @@ async function findCompany(stockCode: unknown) {
     throw new Error("없는 종목입니다.");
   }
   return company;
+}
+
+// 토큰이 없으면 null(브라우저에서 부른 경우), 있는데 모양이 다르면 거절
+function parsePushToken(value: unknown): string | null {
+  if (value === undefined || value === null) {
+    return null;
+  }
+  if (typeof value !== "string" || !PUSH_TOKEN_PATTERN.test(value)) {
+    throw new Error("push token이 올바르지 않습니다.");
+  }
+  return value;
 }
