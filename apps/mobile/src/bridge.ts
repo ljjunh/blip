@@ -1,0 +1,46 @@
+import { isRequestName, parseWebToNativeMessage } from "@blip/bridge";
+import type {
+  BridgeRequestName,
+  NativeToWebMessage,
+  RequestPayload,
+  RequestResult,
+} from "@blip/bridge";
+import Constants from "expo-constants";
+import { Platform } from "react-native";
+
+const handlers: {
+  [N in BridgeRequestName]: (
+    payload: RequestPayload<N>
+  ) => RequestResult<N> | Promise<RequestResult<N>>;
+} = {
+  "app.info": () => ({
+    platform: Platform.OS === "ios" ? "ios" : "android",
+    version: Constants.expoConfig?.version ?? "0.0.0",
+  }),
+};
+
+export async function handleMessage(
+  raw: string
+): Promise<NativeToWebMessage | null> {
+  const message = parseWebToNativeMessage(raw);
+  if (!message) {
+    return null;
+  }
+
+  const { id, name } = message;
+  if (!isRequestName(name)) {
+    return { kind: "response", id, ok: false, error: "unsupported" };
+  }
+
+  try {
+    const result = await handlers[name](null);
+    return { kind: "response", id, ok: true, result };
+  } catch {
+    return { kind: "response", id, ok: false, error: "failed" };
+  }
+}
+
+export function toInjectedScript(message: NativeToWebMessage): string {
+  const data = JSON.stringify(JSON.stringify(message));
+  return `window.dispatchEvent(new MessageEvent("message", { data: ${data} })); true;`;
+}

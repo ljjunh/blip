@@ -111,8 +111,3 @@ export function request<N extends BridgeRequestName>(
     native.postMessage(JSON.stringify(message));
   });
 }
-
-// 개발 중에 기기의 웹뷰 console에서 직접 불러 볼 수 있게
-if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
-  Object.assign(window, { __blipBridge: { request } });
-}

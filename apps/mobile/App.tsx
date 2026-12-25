@@ -3,6 +3,7 @@ import * as WebBrowser from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
 import { BackHandler, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
+import { handleMessage, toInjectedScript } from "./src/bridge";
 import { ErrorScreen } from "./src/ErrorScreen";
 import { color } from "./src/theme";
 
@@ -67,6 +68,19 @@ export default function App() {
             void WebBrowser.openBrowserAsync(request.url);
             return false;
           }}
+          onMessage={(event) => {
+            if (!isBlipUrl(event.nativeEvent.url)) {
+              return;
+            }
+            void handleMessage(event.nativeEvent.data).then((response) => {
+              if (response) {
+                webViewRef.current?.injectJavaScript(
+                  toInjectedScript(response)
+                );
+              }
+            });
+          }}
+          webviewDebuggingEnabled={__DEV__}
         />
       )}
     </View>
