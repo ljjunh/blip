@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Card, FilterChip, ListRow, StateMessage } from "@blip/ui";
+import { Card, ListRow, StateMessage } from "@blip/ui";
 import {
-  filingFilterChips,
   filingMonths,
   FILINGS_EMPTY_DESCRIPTION,
   FILINGS_EMPTY_TITLE,
@@ -10,6 +9,7 @@ import {
   resolveFilingFilter,
 } from "../model/filing-text";
 import type { FilingEntry } from "../model/move";
+import { FilingFilterNav } from "./FilingFilterNav";
 
 type FilingListProps = {
   stockCode: string;
@@ -33,18 +33,11 @@ export function FilingList({ stockCode, entries, by }: FilingListProps) {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3">
-        <nav aria-label="공시 구분" className="flex gap-2">
-          {filingFilterChips(entries, filter).map((chip) => (
-            <Link
-              key={chip.filter}
-              href={chip.filter === "all" ? path : `${path}?by=${chip.filter}`}
-              replace
-              aria-current={chip.selected ? "true" : undefined}
-            >
-              <FilterChip selected={chip.selected}>{chip.label}</FilterChip>
-            </Link>
-          ))}
-        </nav>
+        <FilingFilterNav
+          entries={entries}
+          current={filter}
+          hrefOf={(next) => (next === "all" ? path : `${path}?by=${next}`)}
+        />
         <p className="px-1 text-t7 text-tertiary">{FILINGS_NOTE}</p>
       </div>
       {filingMonths(filterFilings(entries, filter)).map((month) => (

@@ -58,10 +58,10 @@ export function resolveFilingFilter(
   return filterFilings(entries, filter).length > 0 ? filter : "all";
 }
 
-export function filterFilings(
-  entries: FilingEntry[],
+export function filterFilings<T extends FilingEntry>(
+  entries: T[],
   filter: FilingFilter
-): FilingEntry[] {
+): T[] {
   return filter === "all"
     ? entries
     : entries.filter((entry) => entry.group === filter);
