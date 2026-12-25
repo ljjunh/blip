@@ -1,3 +1,4 @@
+import { isRecord } from "./guards";
 import type { NativeToWebMessage, WebToNativeMessage } from "./messages";
 
 function parseJson(raw: string): unknown {
@@ -8,32 +9,53 @@ function parseJson(raw: string): unknown {
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
+/**
+ * 앱이 받은 글자를 메시지로 바꾼다. 모르는 이름도
+ * 통과시킨다. 번호를 알아야 "모른다"고 답할 수 있다
+ */
 export function parseWebToNativeMessage(
   raw: string
 ): WebToNativeMessage | null {
   const data = parseJson(raw);
-  if (!isRecord(data)) return null;
+  if (!isRecord(data) || data.kind !== "request") {
+    return null;
+  }
 
-  if (data.type === "ready") return { type: "ready" };
-
-  return null;
+  const { id, name } = data;
+  if (typeof id !== "string" || typeof name !== "string") {
+    return null;
+  }
+  return { kind: "request", id, name, payload: data.payload ?? null };
 }
 
+// 웹이 받은 글자를 메시지로 바꾼다
 export function parseNativeToWebMessage(
   raw: string
 ): NativeToWebMessage | null {
   const data = parseJson(raw);
-  if (!isRecord(data)) return null;
+  if (
+    !isRecord(data) ||
+    data.kind !== "response" ||
+    typeof data.id !== "string"
+  ) {
+    return null;
+  }
 
-  if (data.type === "safeArea" && isRecord(data.payload)) {
-    const { top, bottom } = data.payload;
-    if (typeof top === "number" && typeof bottom === "number") {
-      return { type: "safeArea", payload: { top, bottom } };
-    }
+  if (data.ok === true) {
+    return {
+      kind: "response",
+      id: data.id,
+      ok: true,
+      result: data.result ?? null,
+    };
+  }
+  if (data.ok === false) {
+    return {
+      kind: "response",
+      id: data.id,
+      ok: false,
+      error: data.error === "unsupported" ? "unsupported" : "failed",
+    };
   }
   return null;
 }
