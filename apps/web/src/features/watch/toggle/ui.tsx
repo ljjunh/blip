@@ -3,23 +3,27 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@blip/ui";
-import { isInApp, request } from "@/shared/bridge/bridge";
+import { watchText } from "@/entities/watch/index.client";
+import { request } from "@/shared/bridge/bridge";
 import { subscribe, unsubscribe } from "./action/watch";
 
 type WatchToggleProps = {
   stockCode: string;
   watching: boolean;
+  // 앱에서 열렸는지. 브라우저에서는 알림을 약속하지 않고 담기만 한다
+  inApp: boolean;
 };
 
-export function WatchToggle({ stockCode, watching }: WatchToggleProps) {
+export function WatchToggle({ stockCode, watching, inApp }: WatchToggleProps) {
   const router = useRouter();
+  const text = watchText(inApp);
 
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
 
-  // 알림을 켠다. 앱에서는 알림 권한이 있어야 켤 수 있다
+  // 켠다. 브라우저에서는 담기만 하고, 앱에서는 알림 권한이 있어야 켤 수 있다
   async function enable() {
-    if (!isInApp()) {
+    if (!inApp) {
       await subscribe(stockCode);
       return;
     }
@@ -48,9 +52,7 @@ export function WatchToggle({ stockCode, watching }: WatchToggleProps) {
     <div className="flex flex-col gap-2">
       {failed && (
         <p role="alert" className="text-center text-t7 text-secondary">
-          {watching
-            ? "알림을 끄지 못했어요. 다시 눌러 주세요."
-            : "알림을 켜지 못했어요. 다시 눌러 주세요."}
+          {watching ? text.turnOffFailed : text.turnOnFailed}
         </p>
       )}
       <Button
@@ -58,7 +60,7 @@ export function WatchToggle({ stockCode, watching }: WatchToggleProps) {
         disabled={pending}
         onClick={handleClick}
       >
-        {watching ? "알림 받는 중" : "큰손이 움직이면 알림 받기"}
+        {watching ? text.on : text.turnOn}
       </Button>
     </div>
   );

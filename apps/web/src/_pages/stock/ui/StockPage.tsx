@@ -30,6 +30,7 @@ import {
 } from "@/entities/shareholder";
 import { getWatch } from "@/entities/watch";
 import { WatchToggle } from "@/features/watch/index.client";
+import { readInApp } from "@/shared/api/in-app";
 import { CardErrorBoundary } from "@/shared/ui/CardErrorBoundary";
 
 type StockPageProps = {
@@ -157,11 +158,18 @@ async function WatchSection({
   stockCode: string;
   corpCode: string;
 }) {
-  const watching = await getWatch(corpCode).catch(() => false);
+  const [watching, inApp] = await Promise.all([
+    getWatch(corpCode).catch(() => false),
+    readInApp(),
+  ]);
 
   return (
     <FixedBottomCTA>
-      <WatchToggle stockCode={stockCode} watching={watching} />
+      <WatchToggle
+        stockCode={stockCode}
+        watching={watching}
+        inApp={inApp}
+      />
     </FixedBottomCTA>
   );
 }

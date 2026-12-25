@@ -86,12 +86,6 @@ function listen() {
   });
 }
 
-export function isInApp(): boolean {
-  return (
-    typeof window !== "undefined" && window.ReactNativeWebView !== undefined
-  );
-}
-
 export function request<N extends BridgeRequestName>(
   name: N,
   payload: RequestPayload<N>,
