@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { BridgeListener } from "@/_app/bridge/BridgeListener";
 import "@/_app/styles/global.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko">
       <body className="bg-grey text-primary break-keep pb-[env(safe-area-inset-bottom)]">
         {children}
+        <BridgeListener />
       </body>
     </html>
   );

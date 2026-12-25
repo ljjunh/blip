@@ -1,7 +1,13 @@
-import { isRequestResult, parseNativeToWebMessage } from "@blip/bridge";
+import {
+  isEventPayload,
+  isRequestResult,
+  parseNativeToWebMessage,
+} from "@blip/bridge";
 import type {
   BridgeErrorCode,
+  BridgeEventName,
   BridgeRequestName,
+  EventPayload,
   RequestPayload,
   RequestResult,
   WebToNativeMessage,
@@ -39,6 +45,9 @@ const pending = new Map<string, Pending>();
 const prefix = Date.now().toString(36);
 let count = 0;
 
+// 앱이 먼저 알리는 일을 듣는 함수들. key는 event 이름
+const eventHandlers = new Map<string, (payload: unknown) => void>();
+
 let listening = false;
 
 function listen() {
@@ -52,9 +61,17 @@ function listen() {
       return;
     }
     const message = parseNativeToWebMessage(event.data);
-    if (!message || message.kind !== "response") {
+    if (!message) {
       return;
     }
+
+    // 앱이 먼저 알린 일. 듣는 곳이 없는 이름은 버린다
+    if (message.kind === "event") {
+      eventHandlers.get(message.name)?.(message.payload);
+      return;
+    }
+
+    // 요청에 대한 답. 번호로 기다리던 요청을 찾는다
     const entry = pending.get(message.id);
     if (!entry) {
       return;
@@ -118,4 +135,32 @@ export function request<N extends BridgeRequestName>(
     };
     native.postMessage(JSON.stringify(message));
   });
+}
+
+// 앱이 먼저 알리는 일을 듣는다. 돌려주는 함수를 부르면 그만 듣는다
+export function onEvent<N extends BridgeEventName>(
+  name: N,
+  handler: (payload: EventPayload<N>) => void
+): () => void {
+  listen();
+
+  const guarded = (payload: unknown) => {
+    // 약속한 모양이 아니면 버린다
+    if (isEventPayload(name, payload)) {
+      handler(payload);
+    }
+  };
+  eventHandlers.set(name, guarded);
+
+  return () => {
+    if (eventHandlers.get(name) === guarded) {
+      eventHandlers.delete(name);
+    }
+  };
+}
+
+// 들을 준비가 됐다고 앱에 알린다. 앱은 이것을 받은 뒤에만 event를 보낸다
+export function announceReady(): void {
+  const message: WebToNativeMessage = { kind: "ready" };
+  window.ReactNativeWebView?.postMessage(JSON.stringify(message));
 }

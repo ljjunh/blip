@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@blip/ui";
-import { isInApp, request } from "@/shared/bridge/request";
+import { isInApp, request } from "@/shared/bridge/bridge";
 import { subscribe, unsubscribe } from "./action/watch";
 
 type WatchToggleProps = {

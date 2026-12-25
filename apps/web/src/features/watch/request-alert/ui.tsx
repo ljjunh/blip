@@ -11,7 +11,7 @@ import {
   StepList,
   TextButton,
 } from "@blip/ui";
-import { PROMPT_TIMEOUT_MS, request } from "@/shared/bridge/request";
+import { PROMPT_TIMEOUT_MS, request } from "@/shared/bridge/bridge";
 import { subscribe } from "../toggle/action/watch";
 import { alertExample, alertTitle } from "./model/alert-text";
 
