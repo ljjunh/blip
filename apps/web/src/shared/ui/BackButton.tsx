@@ -1,9 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { BackIcon } from "@blip/ui";
+import { BackIcon, CloseIcon } from "@blip/ui";
 
-export function BackButton() {
+type BackButtonProps = {
+  // 아래에서 올라온 화면처럼 "닫는다"는 느낌이 맞을 때는 close
+  icon?: "back" | "close";
+};
+
+export function BackButton({ icon = "back" }: BackButtonProps) {
   const router = useRouter();
 
   function goBack() {
@@ -15,11 +20,11 @@ export function BackButton() {
   return (
     <button
       type="button"
-      aria-label="뒤로 가기"
+      aria-label={icon === "close" ? "닫기" : "뒤로 가기"}
       onClick={goBack}
       className="-m-2 p-2"
     >
-      <BackIcon />
+      {icon === "close" ? <CloseIcon /> : <BackIcon />}
     </button>
   );
 }
