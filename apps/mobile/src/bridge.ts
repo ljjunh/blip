@@ -6,7 +6,11 @@ import type {
   RequestResult,
 } from "@blip/bridge";
 import Constants from "expo-constants";
-import { Platform } from "react-native";
+import { Linking, Platform } from "react-native";
+import {
+  getNotificationPermission,
+  requestNotificationPermission,
+} from "./notifications";
 
 const handlers: {
   [N in BridgeRequestName]: (
@@ -17,6 +21,12 @@ const handlers: {
     platform: Platform.OS === "ios" ? "ios" : "android",
     version: Constants.expoConfig?.version ?? "0.0.0",
   }),
+  "app.openSettings": async () => {
+    await Linking.openSettings();
+    return null;
+  },
+  "notification.status": getNotificationPermission,
+  "notification.request": requestNotificationPermission,
 };
 
 export async function handleMessage(

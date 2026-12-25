@@ -86,4 +86,28 @@ describe("isRequestResult", () => {
     expect(isRequestResult("app.info", { platform: "ios" })).toBe(false);
     expect(isRequestResult("app.info", null)).toBe(false);
   });
+
+  it("알림 권한의 결과 모양을 확인한다", () => {
+    expect(
+      isRequestResult("notification.request", {
+        status: "granted",
+        token: "ExponentPushToken[abc]",
+      })
+    ).toBe(true);
+    expect(isRequestResult("notification.status", { status: "askable" })).toBe(
+      true
+    );
+    expect(isRequestResult("notification.status", { status: "blocked" })).toBe(
+      true
+    );
+  });
+
+  it("허용됐는데 token이 없으면 통과시키지 않는다", () => {
+    expect(isRequestResult("notification.request", { status: "granted" })).toBe(
+      false
+    );
+    expect(isRequestResult("notification.status", { status: "unknown" })).toBe(
+      false
+    );
+  });
 });

@@ -4,6 +4,7 @@ export type {
   BridgeRequestName,
   BridgeRequests,
   NativeToWebMessage,
+  NotificationPermission,
   RequestPayload,
   RequestResult,
   WebToNativeMessage,
