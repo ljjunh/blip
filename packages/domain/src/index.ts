@@ -4,6 +4,8 @@ export { currentHolders } from "./current-holders";
 export type { Holder } from "./current-holders";
 export { parseDividends } from "./dividend";
 export type { Dividend, RawDividendRow } from "./dividend";
+export { changeLabel, filingAlert, ratioLabel } from "./filing-alert";
+export type { FilingAlert } from "./filing-alert";
 export { formatKrw, formatKrwCompact } from "./format-krw";
 export { parseFinancials } from "./financial";
 export type { Financial, RawFinancialRow } from "./financial";

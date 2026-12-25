@@ -1,3 +1,4 @@
+import { changeLabel, ratioLabel } from "@blip/domain";
 import type { Tone } from "@blip/ui";
 import type { CompanyMove, FilingEntry, Move, MoveKind } from "./move";
 
@@ -100,26 +101,10 @@ export function moveValue(
   entry: Pick<FilingEntry, "kind" | "ratioChange" | "ratio">
 ): MoveValue {
   return {
-    change: changeText(entry),
+    change: changeLabel(entry),
     tone: MOVE_TONE[entry.kind],
-    ratio: `지분 ${entry.ratio.toFixed(2)}%`,
+    ratio: ratioLabel(entry.ratio),
   };
-}
-
-function changeText(entry: Pick<FilingEntry, "kind" | "ratioChange">): string {
-  const change = `${entry.ratioChange.toFixed(2)}%p`;
-  switch (entry.kind) {
-    case "entered":
-      return "새로 들어옴";
-    case "increased":
-      return `${change} 늘림`;
-    case "decreased":
-      return `${change} 줄임`;
-    case "exited":
-      return "5% 아래로 줄임";
-    case "unchanged":
-      return "변화 없음";
-  }
 }
 
 // "2026-10-02" → "10월 2일"
