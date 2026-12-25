@@ -5,6 +5,7 @@ import {
   listOwnershipFilingsBetween,
 } from "@blip/api";
 import { filingHistory, isReportType, majorMoves } from "@blip/domain";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { WeeklyMoves } from "../model/move";
 import { toFiling } from "./to-filing";
@@ -20,7 +21,7 @@ export async function getWeeklyMoves(until: unknown): Promise<WeeklyMoves> {
 async function findWeeklyMoves(until: string | null): Promise<WeeklyMoves> {
   "use cache";
   cacheLife("days");
-  cacheTag("ownership");
+  cacheTag(CACHE_TAG.ownership);
 
   const to = await getLatestOwnershipFilingDate(db, until ?? undefined);
   if (!to) {

@@ -30,3 +30,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm --filter @blip/collector start ownership
+
+      - name: 웹 cache 비우기
+        # 일부가 실패해도 들어간 데이터는 보여 준다. 주소를 등록하지 않았으면 건너뛴다
+        if: ${{ !cancelled() && vars.WEB_URL != '' }}
+        run: curl --fail --silent --show-error --request POST "$WEB_URL/api/revalidate" --header "Authorization: Bearer $REVALIDATE_SECRET"
+        env:
+          WEB_URL: ${{ vars.WEB_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}

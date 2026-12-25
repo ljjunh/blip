@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { getCompanyByStockCode } from "@blip/api";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { Company } from "../model/company";
 import { toCompany } from "./to-company";
@@ -10,7 +11,7 @@ export async function getCompany(stockCode: string): Promise<Company | null> {
   "use cache";
   // 회사 이름과 상장 시장은 매주 수집한다. 하루에 한 번만 다시 읽어도 충분
   cacheLife("days");
-  cacheTag("company");
+  cacheTag(CACHE_TAG.company);
 
   const row = await getCompanyByStockCode(db, stockCode);
   return row ? toCompany(row) : null;

@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { listRecentDividends } from "@blip/api";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { YearlyDividend } from "../model/dividend";
 
@@ -9,7 +10,7 @@ export async function getDividends(
 ): Promise<YearlyDividend[]> {
   "use cache";
   cacheLife("days");
-  cacheTag("dividend");
+  cacheTag(CACHE_TAG.dividend);
 
   const rows = await listRecentDividends(db, corpCode);
   return rows.map((row) => ({

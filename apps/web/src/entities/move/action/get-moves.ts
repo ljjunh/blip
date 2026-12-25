@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { listOwnershipFilings } from "@blip/api";
 import { recentMoves } from "@blip/domain";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { Move } from "../model/move";
 import { toFiling } from "./to-filing";
@@ -12,7 +13,7 @@ const RECENT_MONTHS = 3;
 export async function getMoves(corpCode: string): Promise<Move[]> {
   "use cache";
   cacheLife("days");
-  cacheTag("ownership");
+  cacheTag(CACHE_TAG.ownership);
 
   const rows = await listOwnershipFilings(db, corpCode);
   return recentMoves(rows.map(toFiling), monthsAgo(RECENT_MONTHS));

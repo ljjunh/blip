@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { listLatestDayOwnershipFilings } from "@blip/api";
 import { majorMoves, recentMoves } from "@blip/domain";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { LatestMoves } from "../model/move";
 import { toFiling } from "./to-filing";
@@ -11,7 +12,7 @@ import { withCompany } from "./with-company";
 export async function getLatestMoves(): Promise<LatestMoves | null> {
   "use cache";
   cacheLife("days");
-  cacheTag("ownership");
+  cacheTag(CACHE_TAG.ownership);
 
   const latest = await listLatestDayOwnershipFilings(db);
   if (!latest) {

@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { listOwnershipFilings } from "@blip/api";
 import { filingHistory, isReportType } from "@blip/domain";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { FilingEntry } from "../model/move";
 import { toFiling } from "./to-filing";
@@ -10,7 +11,7 @@ import { toFiling } from "./to-filing";
 export async function getFilings(corpCode: string): Promise<FilingEntry[]> {
   "use cache";
   cacheLife("days");
-  cacheTag("ownership");
+  cacheTag(CACHE_TAG.ownership);
 
   const rows = await listOwnershipFilings(db, corpCode);
   return filingHistory(

@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { listOwnershipFilings } from "@blip/api";
 import { currentHolders } from "@blip/domain";
+import { CACHE_TAG } from "@/shared/api/cache-tag";
 import { db } from "@/shared/api/db";
 import type { Shareholder } from "../model/shareholder";
 
@@ -11,7 +12,7 @@ export async function getShareholders(
 ): Promise<Shareholder[]> {
   "use cache";
   cacheLife("days");
-  cacheTag("ownership");
+  cacheTag(CACHE_TAG.ownership);
 
   const rows = await listOwnershipFilings(db, corpCode);
   return currentHolders(
