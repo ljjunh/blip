@@ -2,11 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HomeIcon, StarIcon, TabBar, TabBarItem } from "@blip/ui";
+import {
+  HomeIcon,
+  StarIcon,
+  TabBar,
+  TabBarItem,
+  UserIcon,
+} from "@blip/ui";
 
 const TABS = [
   { href: "/", label: "홈", icon: <HomeIcon /> },
   { href: "/watchlist", label: "관심", icon: <StarIcon /> },
+  { href: "/settings", label: "설정", icon: <UserIcon /> },
 ];
 
 export function TabNavigation() {
