@@ -19,6 +19,23 @@ export async function isCompanyWatched(
   return data !== null;
 }
 
+// 기기가 알림을 켠 회사가 하나라도 있는지
+export async function hasWatchedCompany(
+  db: DbClient,
+  deviceId: string
+): Promise<boolean> {
+  const { data, error } = await db
+    .from("watched_companies")
+    .select("corp_code")
+    .eq("device_id", deviceId)
+    .limit(1);
+
+  if (error) {
+    throw new Error(`watched_companies 조회 실패: ${error.message}`);
+  }
+  return data.length > 0;
+}
+
 // 알림을 켠다. 이미 켜져 있으면 그대로 둔다
 export async function watchCompany(
   db: DbClient,

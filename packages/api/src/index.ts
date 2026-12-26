@@ -6,7 +6,7 @@ export {
   searchListedCompanies,
   upsertCompanies,
 } from "./companies";
-export { ensureDevice, registerPushToken } from "./devices";
+export { deleteDevice, ensureDevice, registerPushToken } from "./devices";
 export { listRecentDividends, upsertDividends } from "./dividends";
 export { listRecentFinancials, upsertFinancials } from "./financials";
 export {
@@ -19,6 +19,7 @@ export {
   upsertOwnershipFilings,
 } from "./ownership-filings";
 export {
+  hasWatchedCompany,
   isCompanyWatched,
   listPushTargets,
   listWatchedCompanies,

@@ -35,3 +35,14 @@ export async function registerPushToken(
     throw new Error(`devices push token 저장 실패: ${error.message}`);
   }
 }
+
+// 기기 row를 지운다. 알림을 켠 회사 기록도 함께 지워진다
+export async function deleteDevice(
+  db: DbClient,
+  deviceId: string
+): Promise<void> {
+  const { error } = await db.from("devices").delete().eq("id", deviceId);
+  if (error) {
+    throw new Error(`devices delete 실패: ${error.message}`);
+  }
+}

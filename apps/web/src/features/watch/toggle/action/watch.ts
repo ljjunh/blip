@@ -3,7 +3,9 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import {
+  deleteDevice,
   ensureDevice,
+  hasWatchedCompany,
   registerPushToken,
   unwatchCompany,
   watchCompany,
@@ -42,13 +44,20 @@ export async function subscribe(
   refresh();
 }
 
-// 이 기기에서 회사의 알림을 끈다
+// 이 기기에서 회사의 알림을 끈다. 켜 둔 회사가 하나도 남지 않으면 이 기기의 기록을 전부 지운다
 export async function unsubscribe(stockCode: unknown): Promise<void> {
   const company = await findCompany(stockCode);
   const deviceId = await readDeviceId();
 
   if (deviceId) {
     await unwatchCompany(db, deviceId, company.corpCode);
+
+    // 개인정보처리방침에 "알림을 모두 끄면 서버에 남는 정보가 없다"고 적었다.
+    // 기기 식별값과 push token을 서버와 cookie에서 함께 지운다. 다시 켜면 새로 만들어진다
+    if (!(await hasWatchedCompany(db, deviceId))) {
+      await deleteDevice(db, deviceId);
+      (await cookies()).delete(DEVICE_COOKIE);
+    }
   }
   refresh();
 }
