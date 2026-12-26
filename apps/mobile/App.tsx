@@ -1,3 +1,4 @@
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as WebBrowser from "expo-web-browser";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +14,9 @@ import {
 import { ErrorScreen } from "./src/ErrorScreen";
 import { onNotificationTap } from "./src/notifications";
 import { color } from "./src/theme";
+
+// 웹이 뜰 때까지 시작 화면을 유지한다. 기본으로는 앱의 첫 화면이 그려지면 바로 사라진다
+void SplashScreen.preventAutoHideAsync();
 
 const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL;
 
@@ -85,6 +89,12 @@ export default function App() {
     return () => subscription.remove();
   }, []);
 
+  useEffect(() => {
+    if (!WEB_URL) {
+      void SplashScreen.hideAsync();
+    }
+  }, []);
+
   if (!WEB_URL) {
     return (
       <View style={styles.message}>
@@ -105,6 +115,10 @@ export default function App() {
           ref={webViewRef}
           source={{ uri: WEB_URL }}
           style={styles.screen}
+          onLoadEnd={() => {
+            // 웹 화면이 떴다. 실패했을 때도 불리므로 오류 화면이 가려지지 않는다
+            void SplashScreen.hideAsync();
+          }}
           onError={() => {
             // 웹뷰를 다시 띄우면 웹이 준비됐다고 다시 알려 줄 때까지 기다린다
             webReady.current = false;

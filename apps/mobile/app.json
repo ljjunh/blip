@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
+    "backgroundColor": "#101013",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.dimplelabs.blip",
@@ -23,7 +24,16 @@
     },
     "plugins": [
       "expo-web-browser",
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#101013"
+        }
+      ]
     ],
     "extra": {
       "eas": {
