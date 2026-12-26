@@ -33,6 +33,9 @@ yarn-error.*
 # local env files
 .env*.local
 
+# 배포용 build의 웹 주소. 공개된 값이고 build에 꼭 필요해서 저장소에 둔다
+!.env.production
+
 # typescript
 *.tsbuildinfo
 

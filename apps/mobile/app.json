@@ -8,12 +8,17 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#101013",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.dimplelabs.blip",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "appleTeamId": "UZJJF78C3T"
     },
     "android": {
       "package": "com.dimplelabs.blip",
+      "versionCode": 1,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#17171c",
