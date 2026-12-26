@@ -1,4 +1,7 @@
-export { generateStockMetadata } from "./model/metadata";
+export {
+  generateStockFilingsMetadata,
+  generateStockMetadata,
+} from "./model/metadata";
 export { StockAlertLayout } from "./ui/StockAlertLayout";
 export { StockAlertPage } from "./ui/StockAlertPage";
 export { StockFilingsLayout } from "./ui/StockFilingsLayout";
