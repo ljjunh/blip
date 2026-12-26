@@ -26,3 +26,4 @@ export { StateMessage } from "./StateMessage";
 export { StockChip } from "./StockChip";
 export { TabBar, TabBarItem } from "./TabBar";
 export { TextButton } from "./TextButton";
+export { UserIcon } from "./UserIcon";

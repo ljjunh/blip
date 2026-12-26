@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HomeIcon } from "./HomeIcon";
 import { StarIcon } from "./StarIcon";
 import { TabBar, TabBarItem } from "./TabBar";
+import { UserIcon } from "./UserIcon";
 
 const meta = {
   component: TabBar,
@@ -17,6 +18,7 @@ export const HomeSelected: Story = {
       <>
         <TabBarItem icon={<HomeIcon />} label="홈" selected />
         <TabBarItem icon={<StarIcon />} label="관심" />
+        <TabBarItem icon={<UserIcon />} label="설정" />
       </>
     ),
   },
@@ -28,6 +30,7 @@ export const WatchlistSelected: Story = {
       <>
         <TabBarItem icon={<HomeIcon />} label="홈" />
         <TabBarItem icon={<StarIcon />} label="관심" selected />
+        <TabBarItem icon={<UserIcon />} label="설정" />
       </>
     ),
   },
